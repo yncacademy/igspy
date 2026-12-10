@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>igspy — Instagram accounts by niche, by Sifu Yik</title>
+<meta name="description" content="Every Instagram account in every niche, from Social Blade's Top 1,000 lists. Pick a niche, filter the accounts, study who already wins. By Sifu Yik." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620;9..144,700&family=Outfit:wght@370;480;580&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #fff7f8;
+    --paper-2: #f9e4ef;
+    --card: #ffffff;
+    --ink: #261423;
+    --muted: #756174;
+    --line: rgba(38, 20, 35, 0.12);
+    --green: #833ab4;
+    --green-2: #dd2a7b;
+    --ember: #d62976;
+    --gold: #f77737;
+    --shadow: 0 18px 40px rgba(150, 47, 191, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(1000px 480px at 90% -10%, rgba(221, 42, 123, 0.16), transparent 55%),
+      radial-gradient(900px 500px at -10% 8%, rgba(131, 58, 180, 0.14), transparent 50%),
+      radial-gradient(700px 420px at 105% 22%, rgba(252, 176, 69, 0.14), transparent 55%),
+      var(--paper);
+    font-family: Outfit, sans-serif;
+    font-weight: 370;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(255, 247, 248, 0.88);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 14px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .mark {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+    display: grid; place-items: center;
+  }
+  .mark span {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--paper);
+    display: grid; place-items: center;
+    font-family: Fraunces, serif; font-weight: 700; font-size: 14px; color: var(--green);
+  }
+  .brand b { display: block; font-family: Fraunces, serif; font-size: 15px; letter-spacing: -0.02em; }
+  .brand small { color: var(--muted); font-size: 12px; }
+  .top-cta {
+    text-decoration: none; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff;
+    padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 580; white-space: nowrap;
+  }
+  .top-cta:hover { filter: brightness(0.92); }
+  /* header handle search */
+  .hsearch { position: relative; flex: 1; max-width: 420px; }
+  .hsearch input {
+    width: 100%; border: 1px solid var(--line); background: var(--card);
+    border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 14px; color: var(--ink);
+  }
+  .hsearch input:focus { outline: 2px solid rgba(214, 41, 118, 0.38); }
+  .search-drop {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: var(--shadow); max-height: 380px; overflow: auto; display: none;
+  }
+  .search-drop.open { display: block; }
+  .search-drop .sd-row {
+    display: block; width: 100%; text-align: left; background: none; border: 0;
+    border-bottom: 1px solid var(--line); padding: 10px 14px; font: inherit; cursor: pointer;
+  }
+  .search-drop .sd-row:last-child { border-bottom: 0; }
+  .search-drop .sd-row:hover { background: #fdf0f6; }
+  .search-drop .sd-row b { font-weight: 580; }
+  .search-drop .sd-row small { color: var(--muted); display: block; font-size: 12px; }
+  .search-drop .sd-note { padding: 10px 14px; color: var(--muted); font-size: 13px; }
+  .hero { padding: 54px 0 18px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; font-weight: 580;
+    color: var(--ember);
+  }
+  .kicker i { width: 18px; height: 1px; background: var(--ember); display: inline-block; }
+  h1 {
+    font-family: Fraunces, serif; font-weight: 620; letter-spacing: -0.035em;
+    font-size: clamp(40px, 6vw, 72px); line-height: 0.96; margin: 12px 0 16px;
+  }
+  h1 em { font-style: italic; background: linear-gradient(90deg, #962fbf, #d62976, #fa7e1e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { max-width: 640px; font-size: 18px; color: #40263c; margin: 0 0 22px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; min-width: 120px;
+  }
+  .stat b { display: block; font-family: Fraunces, serif; font-size: 22px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .how {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 28px;
+  }
+  .how article {
+    background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  }
+  .how strong { font-family: Fraunces, serif; display: block; margin-bottom: 4px; }
+  .how p { margin: 0; color: var(--muted); font-size: 14px; }
+  .controls { position: sticky; top: 64px; z-index: 15; padding: 8px 0 12px; }
+  .search {
+    width: 100%; border: 1px solid var(--line); background: var(--card);
+    border-radius: 16px; padding: 14px 16px; font: inherit; font-size: 16px; color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .search:focus { outline: 2px solid rgba(214, 41, 118, 0.38); }
+  .chips { display: flex; gap: 8px; overflow: auto; padding: 12px 0 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+    border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
+  }
+  .chip.on { background: linear-gradient(45deg, #833ab4, #d62976, #f77737); color: #fff; border-color: transparent; }
+  .meta-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--muted); font-size: 13px; padding-bottom: 8px; }
+  .section { margin: 22px 0 34px; }
+  .section-head { display: flex; justify-content: space-between; gap: 12px; align-items: end; margin-bottom: 12px; }
+  .section h2 { font-family: Fraunces, serif; font-size: 32px; letter-spacing: -0.03em; margin: 0; }
+  .tag {
+    display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); font-weight: 580; margin-bottom: 4px;
+  }
+  .section .blurb { color: var(--muted); margin: 6px 0 0; max-width: 640px; }
+  .count-pill { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 14px;
+    display: flex; flex-direction: column; gap: 8px; min-height: 148px; cursor: pointer; text-align: left; font: inherit; color: var(--ink);
+  }
+  .card:hover { border-color: var(--green-2); box-shadow: var(--shadow); }
+  .card h3 { margin: 0; font-size: 18px; font-weight: 580; letter-spacing: -0.02em; }
+  .card p { margin: 0; color: #51384d; font-size: 15px; }
+  .card .row { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .card .parent { font-size: 12px; color: var(--muted); }
+  .copy {
+    border: 1px solid var(--line); background: #fdf0f6; border-radius: 999px;
+    padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer; color: var(--green);
+  }
+  .copy:hover { border-color: var(--green); }
+  .empty { display: none; text-align: center; padding: 40px 10px; color: var(--muted); }
+  /* ---- niche detail view ---- */
+  .detail { display: none; padding: 34px 0 10px; }
+  .detail.open { display: block; }
+  .back {
+    background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--ember);
+    cursor: pointer; margin-bottom: 14px; font-weight: 580;
+  }
+  .detail h1 { font-size: clamp(32px, 5vw, 54px); margin: 6px 0 10px; }
+  .detail .angle {
+    font-family: Fraunces, serif; font-size: 20px; color: #40263c; max-width: 720px; margin: 0 0 18px;
+  }
+  .detail .note {
+    background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 16px; color: var(--muted); font-size: 14px; margin: 0 0 20px; max-width: 720px;
+  }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .tab.on { background: linear-gradient(45deg, #833ab4, #d62976, #f77737); color: #fff; border-color: transparent; }
+  .tab small { opacity: 0.75; font-size: 12px; }
+  .tabdesc { color: var(--muted); font-size: 14px; margin: 0 0 14px; max-width: 720px; }
+  .filters {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;
+  }
+  .filters select, .filters input {
+    border: 1px solid var(--line); background: var(--card); border-radius: 12px;
+    padding: 10px 12px; font: inherit; font-size: 14px; color: var(--ink);
+  }
+  .filters input[type="search"] { flex: 1; min-width: 180px; }
+  .filters .spacer { flex: 1; }
+  .btn-dl {
+    border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+    padding: 10px 14px; font: inherit; font-size: 13px; cursor: pointer; color: var(--green); font-weight: 580;
+  }
+  .btn-dl:hover { border-color: var(--green); }
+  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  table.accts { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
+  table.accts th, table.accts td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.accts th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); position: sticky; top: 0; background: var(--card); }
+  table.accts tr:last-child td { border-bottom: 0; }
+  table.accts td.num, table.accts th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.accts a.handle { font-weight: 580; color: var(--green); text-decoration: none; }
+  table.accts a.handle:hover { text-decoration: underline; }
+  table.accts .dim { color: var(--muted); }
+  table.accts .pill-conf {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  table.accts .pill-conf.high { color: #1a7f37; border-color: rgba(26, 127, 55, 0.4); }
+  table.accts .pill-conf.low { color: #9a6700; border-color: rgba(154, 103, 0, 0.4); }
+  .mini-copy {
+    border: 1px solid var(--line); background: #fdf0f6; border-radius: 999px;
+    padding: 3px 8px; font: inherit; font-size: 11px; cursor: pointer; color: var(--green);
+  }
+  .pager { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 16px 0 8px; flex-wrap: wrap; }
+  .pager button {
+    border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+    padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink);
+  }
+  .pager button:disabled { opacity: 0.45; cursor: default; }
+  .pager span { color: var(--muted); font-size: 13px; }
+  .loading { text-align: center; padding: 40px 10px; color: var(--muted); }
+  .live {
+    margin: 28px 0 18px; border-radius: 28px; overflow: hidden;
+    background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 100%);
+    color: #fff; padding: 28px 28px 26px;
+    display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 18px; align-items: center;
+    box-shadow: 0 22px 40px rgba(214, 41, 118, 0.24);
+  }
+  .live .pill {
+    display: inline-block; background: #261423; color: #ffe9f3;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 580;
+    padding: 6px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .live h2 {
+    font-family: Fraunces, serif; font-size: clamp(30px, 4vw, 46px);
+    line-height: 0.98; letter-spacing: -0.03em; margin: 0 0 10px;
+  }
+  .live p { margin: 0 0 16px; font-size: 16px; }
+  .live a.btn {
+    display: inline-block; text-decoration: none; background: #fff; color: #d62976;
+    padding: 12px 16px; border-radius: 999px; font-weight: 580;
+  }
+  .live a.btn:hover { background: #fff0f6; }
+  .live aside {
+    background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 18px; padding: 16px;
+  }
+  .live aside b { font-family: Fraunces, serif; display: block; font-size: 22px; margin-bottom: 4px; }
+  .live aside span { display: block; font-size: 14px; }
+  .cta {
+    margin: 10px 0 54px; border-radius: 28px; overflow: hidden;
+    background: linear-gradient(145deg, #4f5bd5, #962fbf 42%, #d62976 72%, #fa7e1e);
+    color: #f7f3ea; padding: 36px 32px; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 18px;
+  }
+  .cta h2 { font-family: Fraunces, serif; font-size: clamp(32px, 4vw, 48px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 10px; }
+  .cta p { margin: 0 0 16px; color: rgba(247, 243, 234, 0.86); }
+  .cta a.btn {
+    display: inline-block; text-decoration: none; background: #fff; color: #962fbf;
+    padding: 12px 16px; border-radius: 999px; font-weight: 580; margin-right: 8px;
+  }
+  .cta a.ghost { color: #f7f3ea; text-decoration: underline; text-underline-offset: 3px; }
+  .cta aside {
+    background: rgba(255,250,243,0.08); border: 1px solid rgba(255,250,243,0.16);
+    border-radius: 18px; padding: 16px;
+  }
+  .cta aside b { font-family: Fraunces, serif; display: block; margin-bottom: 6px; }
+  footer { padding: 8px 0 36px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 800px) {
+    .how, .grid, .cta, .live { grid-template-columns: 1fr; }
+    .controls { top: 60px; }
+    h1 { font-size: 42px; }
+    .hsearch { display: none; }
+    .hsearch-mobile { display: block !important; }
+    .col-cat { display: none; }
+  }
+  .hsearch-mobile { display: none; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top" id="brandHome">
+      <div class="mark"><span>Y</span></div>
+      <div><b>igspy</b><small>Instagram accounts by niche · Sifu Yik</small></div>
+    </a>
+    <div class="hsearch" id="hsearch">
+      <input id="hq" type="search" placeholder="Search any handle…" autocomplete="off" />
+      <div class="search-drop" id="hqDrop"></div>
+    </div>
+    <a class="top-cta" href="https://sifuyik.substack.com" target="_blank" rel="noopener">Get the system</a>
+  </div>
+</header>
+<main id="top">
+  <div id="homeView">
+    <section class="hero wrap">
+      <div class="kicker"><i></i> By Sifu Yik</div>
+      <h1>Find the accounts already <em>winning in your niche.</em></h1>
+      <p class="lede">Welcome home, fam. This is the account list behind the Instagram Training — every account from Social Blade&rsquo;s Top 1,000 lists, across all 377 niches. Pick your niche, filter the list, and study who already wins there before you post.</p>
+      <div class="stats">
+        <div class="stat"><b>377</b><span>niches on the map</span></div>
+        <div class="stat"><b>448,671</b><span>unique accounts</span></div>
+        <div class="stat"><b>919,921</b><span>rows studied</span></div>
+        <div class="stat"><b>32</b><span>lanes to choose from</span></div>
+      </div>
+      <div class="how">
+        <article><strong>1. Pick one niche</strong><p>Tap a card. The full account list for that niche opens — up to 1,000 accounts per list.</p></article>
+        <article><strong>2. Filter the list</strong><p>Sort by followers or engagement. Filter by size band and confidence. Search a handle inside the niche.</p></article>
+        <article><strong>3. Study the hook</strong><p>Open the accounts on Instagram. Note the hook they repeat before you invent one.</p></article>
+      </div>
+      <div class="hsearch hsearch-mobile" id="hsearchM">
+        <input id="hqM" type="search" placeholder="Search any handle…" autocomplete="off" />
+        <div class="search-drop" id="hqDropM"></div>
+      </div>
+    </section>
+    <div class="wrap controls">
+      <input class="search" id="q" type="search" placeholder="Search niches, angles, or categories…" autocomplete="off" />
+      <div class="chips" id="chips"></div>
+      <div class="meta-row"><span id="shown"></span><button class="copy" id="clear" type="button">Clear</button></div>
+    </div>
+    <div class="wrap" id="board"></div>
+    <p class="empty wrap" id="empty">Nothing in that search. Try a broader word — pets, food, comedy, cars, money, AI.</p>
+  </div>
+
+  <div id="detailView" class="detail wrap">
+    <button class="back" id="backBtn" type="button">&larr; All niches</button>
+    <div id="detailBody"><p class="loading">Loading accounts…</p></div>
+  </div>
+
+  <section class="wrap live" id="live">
+    <div>
+      <div class="pill">This Saturday · 3PM SGT</div>
+      <h2>Join Instagram Training.</h2>
+      <p>Welcome home, fam. Saturday, 12 December, 3PM Singapore time. We go live on how to turn an Instagram niche into growth and monetisation. The live training link will be on Sifu Yik&rsquo;s Substack — join there so you do not miss the room.</p>
+      <a class="btn" href="https://sifuyik.substack.com" target="_blank" rel="noopener">Join Substack for the live link</a>
+    </div>
+    <aside>
+      <b>Sat · 3PM SGT</b>
+      <span>Instagram Training<br>Link drops on the Substack.<br>By Sifu Yik.</span>
+    </aside>
+  </section>
+  <section class="wrap cta">
+    <div>
+      <div class="kicker" style="color:#ffd9e8"><i style="background:#ffd9e8"></i> Next step</div>
+      <h2>A niche is not a business. A system is.</h2>
+      <p>Pick the lane here. Then come get the prompts, the Instagram system, and the AI training on Substack. I built this list so you stop guessing who to learn from.</p>
+      <a class="btn" href="https://sifuyik.substack.com" target="_blank" rel="noopener">Join Sifu Yik on Substack</a>
+      <a class="ghost" href="https://sifuyik.substack.com" target="_blank" rel="noopener">5-Day AI Training + AI Money Farm</a>
+    </div>
+    <aside>
+      <b>How I would use this tonight</b>
+      <p style="margin:0;color:rgba(247,243,234,.86)">Choose one niche. Open its list. Find three accounts in your size band and study the hook they repeat. Then post your angle.</p>
+    </aside>
+  </section>
+  <footer class="wrap">
+    <div>igspy · Instagram accounts by niche · by Sifu Yik</div>
+    <div>Data: Social Blade Top 1,000 lists, English, extracted 9–10 Dec 2026. Snapshot frozen for the Instagram Training. Engagement with * is an absolute figure from Social Blade, not a rate.</div>
+  </footer>
+</main>
+<script>
+const NICHES = [{"id":"account-types","name":"Account Types","kicker":"Instagram niche","blurb":"The account itself is the niche. Post like the business, studio, or team behind the profile — not like a fan page.","items":[{"name":"Boutiques & Online Shops","angle":"A 20-second Reel on Boutiques & Online Shops: the hook in the first line, the payoff in the last frame.","slug":"boutiques-and-online-shops","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Brands & Companies","angle":"A save-worthy carousel on Brands & Companies — one idea per slide, the summary on the final slide.","slug":"brands-and-companies","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Celebrities & Public Figures","angle":"One photo post on Celebrities & Public Figures with the story in the caption: what happened, what you learned, what to copy.","slug":"celebrities-and-public-figures","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Churches & Religious Organizations","angle":"A weekly series on Churches & Religious Organizations: same format, same opening line, new example every time.","slug":"churches-and-religious-organizations","stats":{"any":1000,"core":1000,"primary":6}},{"name":"Government & Nonprofit Institutions","angle":"A 20-second Reel on Government & Nonprofit Institutions: the hook in the first line, the payoff in the last frame.","slug":"government-and-nonprofit-institutions","stats":{"any":1000,"core":1000,"primary":543}},{"name":"Gyms & Fitness Studios","angle":"A save-worthy carousel on Gyms & Fitness Studios — one idea per slide, the summary on the final slide.","slug":"gyms-and-fitness-studios","stats":{"any":1000,"core":1000,"primary":615}},{"name":"Hotels & Resorts","angle":"One photo post on Hotels & Resorts with the story in the caption: what happened, what you learned, what to copy.","slug":"hotels-and-resorts","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Official Artists & Labels","angle":"A weekly series on Official Artists & Labels: same format, same opening line, new example every time.","slug":"official-artists-and-labels","stats":{"any":1000,"core":1000,"primary":19}},{"name":"Photographers & Creative Studios","angle":"A 20-second Reel on Photographers & Creative Studios: the hook in the first line, the payoff in the last frame.","slug":"photographers-and-creative-studios","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Radio Stations","angle":"A save-worthy carousel on Radio Stations — one idea per slide, the summary on the final slide.","slug":"radio-stations","stats":{"any":1000,"core":1000,"primary":147}},{"name":"Real Estate Agents & Agencies","angle":"One photo post on Real Estate Agents & Agencies with the story in the caption: what happened, what you learned, what to copy.","slug":"real-estate-agents-and-agencies","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Restaurants, Cafés & Bars","angle":"A weekly series on Restaurants, Cafés & Bars: same format, same opening line, new example every time.","slug":"restaurants-cafes-and-bars","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Salons, Spas & Clinics","angle":"A 20-second Reel on Salons, Spas & Clinics: the hook in the first line, the payoff in the last frame.","slug":"salons-spas-and-clinics","stats":{"any":1000,"core":1000,"primary":19}},{"name":"Schools & Universities","angle":"A save-worthy carousel on Schools & Universities — one idea per slide, the summary on the final slide.","slug":"schools-and-universities","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Sports Teams & Leagues","angle":"One photo post on Sports Teams & Leagues with the story in the caption: what happened, what you learned, what to copy.","slug":"sports-teams-and-leagues","stats":{"any":1000,"core":1000,"primary":5}},{"name":"TV Networks & Media Pages","angle":"A weekly series on TV Networks & Media Pages: same format, same opening line, new example every time.","slug":"tv-networks-and-media","stats":{"any":1000,"core":1000,"primary":499}},{"name":"Wedding Vendors & Planners","angle":"A 20-second Reel on Wedding Vendors & Planners: the hook in the first line, the payoff in the last frame.","slug":"wedding-vendors-and-planners","stats":{"any":1000,"core":1000,"primary":597}}]},{"id":"agriculture-farming","name":"Agriculture & Farming","kicker":"Instagram niche","blurb":"Real work, real seasons. Instagram rewards the daily chore more than the polished farm tour.","items":[{"name":"Farming & Agriculture","angle":"Morning on the farm: one Farming & Agriculture job filmed in order, season and weather on screen.","slug":"farming-and-agriculture","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Crops & Agritech","angle":"A Reel on Crops & Agritech — what beginners get wrong, shown not just told.","slug":"crops-and-agritech","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Homesteading & Farming","angle":"Before and after in Homesteading & Farming: the field, pen, or crop at day one and day thirty.","slug":"homesteading-and-farming","stats":{"any":1000,"core":1000,"primary":108}},{"name":"Livestock & Dairy","angle":"Morning on the farm: one Livestock & Dairy job filmed in order, season and weather on screen.","slug":"livestock-and-dairy","stats":{"any":1000,"core":1000,"primary":100}},{"name":"Poultry & Fish Farming","angle":"A Reel on Poultry & Fish Farming — what beginners get wrong, shown not just told.","slug":"poultry-and-fish-farming","stats":{"any":514,"core":420,"primary":4}}]},{"id":"arts-design","name":"Arts & Design","kicker":"Instagram niche","blurb":"Process is the post. Show the hand, the draft, and the finished piece in one swipe.","items":[{"name":"Art & Design","angle":"Time-lapse of Art & Design from blank page to finish, medium and tools named on screen.","slug":"art-and-design","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Architecture & Urban Planning","angle":"A carousel breaking down one Architecture & Urban Planning piece: sketch, choice, final.","slug":"architecture-and-urban-planning","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Calligraphy & Lettering","angle":"Film your hands doing Calligraphy & Lettering — no talking head, just process and one tip in the caption.","slug":"calligraphy-and-lettering","stats":{"any":1000,"core":1000,"primary":101}},{"name":"Dance & Choreography","angle":"Time-lapse of Dance & Choreography from blank page to finish, medium and tools named on screen.","slug":"dance-and-choreography","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Digital Art & Illustration","angle":"A carousel breaking down one Digital Art & Illustration piece: sketch, choice, final.","slug":"digital-art-and-illustration","stats":{"any":1000,"core":1000,"primary":206}},{"name":"Drawing & Painting","angle":"Film your hands doing Drawing & Painting — no talking head, just process and one tip in the caption.","slug":"drawing-and-painting","stats":{"any":1000,"core":1000,"primary":79}},{"name":"Graphic Design","angle":"Time-lapse of Graphic Design from blank page to finish, medium and tools named on screen.","slug":"graphic-design","stats":{"any":1000,"core":1000,"primary":126}},{"name":"Photography","angle":"A carousel breaking down one Photography piece: sketch, choice, final.","slug":"photography","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Pottery & Ceramics","angle":"Film your hands doing Pottery & Ceramics — no talking head, just process and one tip in the caption.","slug":"pottery-and-ceramics","stats":{"any":1000,"core":1000,"primary":342}},{"name":"Videography & Filmmaking","angle":"Time-lapse of Videography & Filmmaking from blank page to finish, medium and tools named on screen.","slug":"videography-and-filmmaking","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Writing & Poetry","angle":"A carousel breaking down one Writing & Poetry piece: sketch, choice, final.","slug":"writing-and-poetry","stats":{"any":1000,"core":1000,"primary":1000}}]},{"id":"autos-vehicles","name":"Autos & Vehicles","kicker":"Instagram niche","blurb":"Sound, detail, and the number. Carousels for specs, Reels for the start-up.","items":[{"name":"Autos & Vehicles","angle":"A Reel on Autos & Vehicles: sound first, spec on screen, verdict in the last line.","slug":"autos-and-vehicles","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Buses & Commercial Vehicles","angle":"Detail carousel on Buses & Commercial Vehicles — the three things a buyer or fan should check.","slug":"buses-and-commercial-vehicles","stats":{"any":1000,"core":818,"primary":17}},{"name":"Car Builds & Mechanics","angle":"Film Car Builds & Mechanics in real use, not on a stand: the drive, job, or road it is built for.","slug":"car-builds-and-mechanics","stats":{"any":1000,"core":1000,"primary":12}},{"name":"Car Detailing & Care","angle":"A Reel on Car Detailing & Care: sound first, spec on screen, verdict in the last line.","slug":"car-detailing-and-care","stats":{"any":1000,"core":1000,"primary":105}},{"name":"Car Reviews & News","angle":"Detail carousel on Car Reviews & News — the three things a buyer or fan should check.","slug":"car-reviews-and-news","stats":{"any":1000,"core":1000,"primary":5}},{"name":"Driving Lessons & Road Safety","angle":"Film Driving Lessons & Road Safety in real use, not on a stand: the drive, job, or road it is built for.","slug":"driving-lessons-and-road-safety","stats":{"any":1000,"core":1000,"primary":427}},{"name":"Electric Vehicles","angle":"A Reel on Electric Vehicles: sound first, spec on screen, verdict in the last line.","slug":"electric-vehicles","stats":{"any":1000,"core":1000,"primary":11}},{"name":"Motorcycles","angle":"Detail carousel on Motorcycles — the three things a buyer or fan should check.","slug":"motorcycles","stats":{"any":1000,"core":1000,"primary":183}},{"name":"Supercars & Luxury Cars","angle":"Film Supercars & Luxury Cars in real use, not on a stand: the drive, job, or road it is built for.","slug":"supercars-and-luxury-cars","stats":{"any":1000,"core":1000,"primary":45}},{"name":"Trucks & Off-Roading","angle":"A Reel on Trucks & Off-Roading: sound first, spec on screen, verdict in the last line.","slug":"trucks-and-off-roading","stats":{"any":1000,"core":1000,"primary":53}}]},{"id":"beauty-fashion","name":"Beauty & Fashion","kicker":"Instagram niche","blurb":"Show it on a real face and a real body, in real light. Name the shade, size, and skin or hair type.","items":[{"name":"Beauty & Makeup","angle":"A get-ready Reel on Beauty & Makeup: before, steps numbered, after in the same light.","slug":"beauty-and-makeup","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Fashion & Style","angle":"Carousel on Fashion & Style — what suits which face, body, or budget, with prices named.","slug":"fashion-and-style","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Hairstyling & Barbering","angle":"Wear-test Hairstyling & Barbering at hour one and hour eight. Post both, unfiltered.","slug":"hairstyling-and-barbering","stats":{"any":1000,"core":1000,"primary":673}},{"name":"Jewelry & Accessories","angle":"A get-ready Reel on Jewelry & Accessories: before, steps numbered, after in the same light.","slug":"jewelry-and-accessories","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Men's Style & Grooming","angle":"Carousel on Men's Style & Grooming — what suits which face, body, or budget, with prices named.","slug":"mens-style-and-grooming","stats":{"any":1000,"core":1000,"primary":217}},{"name":"Models & Modeling","angle":"Wear-test Models & Modeling at hour one and hour eight. Post both, unfiltered.","slug":"models-and-modeling","stats":{"any":1000,"core":1000,"primary":373}},{"name":"Nails & Lash Art","angle":"A get-ready Reel on Nails & Lash Art: before, steps numbered, after in the same light.","slug":"nails-and-lash-art","stats":{"any":1000,"core":1000,"primary":0}},{"name":"OOTD & Outfit Styling","angle":"Carousel on OOTD & Outfit Styling — what suits which face, body, or budget, with prices named.","slug":"ootd-and-outfit-styling","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Skincare & Haircare","angle":"Wear-test Skincare & Haircare at hour one and hour eight. Post both, unfiltered.","slug":"skincare-and-haircare","stats":{"any":1000,"core":1000,"primary":421}},{"name":"Sneakers & Streetwear","angle":"A get-ready Reel on Sneakers & Streetwear: before, steps numbered, after in the same light.","slug":"sneakers-and-streetwear","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Tattoos & Body Art","angle":"Carousel on Tattoos & Body Art — what suits which face, body, or budget, with prices named.","slug":"tattoos-and-body-art","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Thrift & Vintage Fashion","angle":"Wear-test Thrift & Vintage Fashion at hour one and hour eight. Post both, unfiltered.","slug":"thrift-and-vintage-fashion","stats":{"any":1000,"core":1000,"primary":1000}}]},{"id":"business-finance-career","name":"Business, Finance & Career","kicker":"Instagram niche","blurb":"Specific numbers and real stories. Vague motivation does not get saved — a worked example does.","items":[{"name":"Business & Entrepreneurship","angle":"A worked example from Business & Entrepreneurship: real numbers on screen, one decision explained.","slug":"business-and-entrepreneurship","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Finance & Investing","angle":"Carousel on Finance & Investing — the mistake, the cost, and the system that fixed it.","slug":"finance-and-investing","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Personal Finance & Budgeting","angle":"Talk to camera on Personal Finance & Budgeting: one lesson from a real week in business, no hype.","slug":"personal-finance-and-budgeting","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Real Estate","angle":"A worked example from Real Estate: real numbers on screen, one decision explained.","slug":"real-estate","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Accounting & Tax","angle":"Carousel on Accounting & Tax — the mistake, the cost, and the system that fixed it.","slug":"accounting-and-tax","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Career & Job Skills","angle":"Talk to camera on Career & Job Skills: one lesson from a real week in business, no hype.","slug":"career-and-job-skills","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Content Creation & Creator Economy","angle":"A worked example from Content Creation & Creator Economy: real numbers on screen, one decision explained.","slug":"content-creation-and-creator-economy","stats":{"any":1000,"core":1000,"primary":441}},{"name":"Crypto & Web3","angle":"Carousel on Crypto & Web3 — the mistake, the cost, and the system that fixed it.","slug":"crypto-and-web3","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"E-commerce & Online Business","angle":"Talk to camera on E-commerce & Online Business: one lesson from a real week in business, no hype.","slug":"e-commerce-and-online-business","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Home Tours & Property Showcases","angle":"A worked example from Home Tours & Property Showcases: real numbers on screen, one decision explained.","slug":"home-tours-and-property-showcases","stats":{"any":1000,"core":1000,"primary":880}},{"name":"Leadership & Management","angle":"Carousel on Leadership & Management — the mistake, the cost, and the system that fixed it.","slug":"leadership-and-management","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Make Money Online & Earning Apps","angle":"Talk to camera on Make Money Online & Earning Apps: one lesson from a real week in business, no hype.","slug":"make-money-online-and-earning-apps","stats":{"any":1000,"core":1000,"primary":74}},{"name":"Marketing & Sales","angle":"A worked example from Marketing & Sales: real numbers on screen, one decision explained.","slug":"marketing-and-sales","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Side Hustles & Passive Income","angle":"Carousel on Side Hustles & Passive Income — the mistake, the cost, and the system that fixed it.","slug":"side-hustles-and-passive-income","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Small Business & Local Services","angle":"Talk to camera on Small Business & Local Services: one lesson from a real week in business, no hype.","slug":"small-business-and-local-services","stats":{"any":1000,"core":1000,"primary":287}},{"name":"Stock Market & Trading","angle":"A worked example from Stock Market & Trading: real numbers on screen, one decision explained.","slug":"stock-market-and-trading","stats":{"any":1000,"core":1000,"primary":3}}]},{"id":"comedy-entertainment","name":"Comedy & Entertainment","kicker":"Instagram niche","blurb":"One premise, one punch. Post the same format until the format becomes yours.","items":[{"name":"Comedy","angle":"One Comedy bit, under 20 seconds, ending on the button — post the same format daily.","slug":"comedy","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Entertainment","angle":"Set up Entertainment in the first line, pay it off in the last frame. Cut all dead air.","slug":"entertainment","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Celebrity News & Gossip","angle":"A recurring Celebrity News & Gossip character or premise: same opening, new situation every Reel.","slug":"celebrity-news-and-gossip","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Challenges & Stunts","angle":"One Challenges & Stunts bit, under 20 seconds, ending on the button — post the same format daily.","slug":"challenges-and-stunts","stats":{"any":1000,"core":1000,"primary":137}},{"name":"Fails & Funny Clips","angle":"Set up Fails & Funny Clips in the first line, pay it off in the last frame. Cut all dead air.","slug":"fails-and-funny-compilations","stats":{"any":1000,"core":1000,"primary":53}},{"name":"Game Shows & Quizzes","angle":"A recurring Game Shows & Quizzes character or premise: same opening, new situation every Reel.","slug":"game-shows-and-quizzes","stats":{"any":1000,"core":1000,"primary":73}},{"name":"Internet Drama & Commentary","angle":"One Internet Drama & Commentary bit, under 20 seconds, ending on the button — post the same format daily.","slug":"internet-drama-and-commentary","stats":{"any":1000,"core":1000,"primary":112}},{"name":"Magic & Illusions","angle":"Set up Magic & Illusions in the first line, pay it off in the last frame. Cut all dead air.","slug":"magic-and-illusions","stats":{"any":1000,"core":1000,"primary":360}},{"name":"Memes & Internet Humor","angle":"A recurring Memes & Internet Humor character or premise: same opening, new situation every Reel.","slug":"memes-and-internet-humor","stats":{"any":1000,"core":1000,"primary":744}},{"name":"Moral Stories & Short Dramas","angle":"One Moral Stories & Short Dramas bit, under 20 seconds, ending on the button — post the same format daily.","slug":"moral-stories-and-short-dramas","stats":{"any":1000,"core":647,"primary":26}},{"name":"Parody & Satire","angle":"Set up Parody & Satire in the first line, pay it off in the last frame. Cut all dead air.","slug":"parody-and-satire","stats":{"any":1000,"core":1000,"primary":19}},{"name":"Pranks & Social Experiments","angle":"A recurring Pranks & Social Experiments character or premise: same opening, new situation every Reel.","slug":"pranks-and-social-experiments","stats":{"any":1000,"core":1000,"primary":1}},{"name":"Sketch Comedy","angle":"One Sketch Comedy bit, under 20 seconds, ending on the button — post the same format daily.","slug":"sketch-comedy","stats":{"any":1000,"core":1000,"primary":1}},{"name":"Stand-Up Comedy","angle":"Set up Stand-Up Comedy in the first line, pay it off in the last frame. Cut all dead air.","slug":"stand-up-comedy","stats":{"any":1000,"core":1000,"primary":45}}]},{"id":"education","name":"Education","kicker":"Instagram niche","blurb":"Teach one thing per post. Carousels people save beat clever posts people forget.","items":[{"name":"Education","angle":"A carousel teaching one Education idea — one point per slide, example on each.","slug":"education","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Psychology & Human Behavior","angle":"A 30-second Reel explaining Psychology & Human Behavior like the viewer has never heard of it.","slug":"psychology-and-human-behavior","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Books & Literature","angle":"Quiz format on Books & Literature: question on screen, pause, answer with the why.","slug":"books-and-literature","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Competitive Exams & Government Jobs","angle":"A carousel teaching one Competitive Exams & Government Jobs idea — one point per slide, example on each.","slug":"competitive-exams-and-government-jobs","stats":{"any":1000,"core":1000,"primary":6}},{"name":"Economics","angle":"A 30-second Reel explaining Economics like the viewer has never heard of it.","slug":"economics","stats":{"any":1000,"core":1000,"primary":580}},{"name":"English Learning & ESL","angle":"Quiz format on English Learning & ESL: question on screen, pause, answer with the why.","slug":"english-learning-and-esl","stats":{"any":1000,"core":1000,"primary":13}},{"name":"Explainers & General Knowledge","angle":"A carousel teaching one Explainers & General Knowledge idea — one point per slide, example on each.","slug":"explainers-and-general-knowledge","stats":{"any":1000,"core":1000,"primary":170}},{"name":"Facts & Trivia","angle":"A 30-second Reel explaining Facts & Trivia like the viewer has never heard of it.","slug":"facts-and-trivia","stats":{"any":1000,"core":1000,"primary":183}},{"name":"Geography & World Facts","angle":"Quiz format on Geography & World Facts: question on screen, pause, answer with the why.","slug":"geography-and-world-facts","stats":{"any":1000,"core":1000,"primary":161}},{"name":"Language Learning","angle":"A carousel teaching one Language Learning idea — one point per slide, example on each.","slug":"language-learning","stats":{"any":1000,"core":1000,"primary":69}},{"name":"Life Hacks & Tips","angle":"A 30-second Reel explaining Life Hacks & Tips like the viewer has never heard of it.","slug":"life-hacks-and-tips","stats":{"any":1000,"core":1000,"primary":46}},{"name":"Math","angle":"Quiz format on Math: question on screen, pause, answer with the why.","slug":"math","stats":{"any":1000,"core":1000,"primary":30}},{"name":"Philosophy & Big Ideas","angle":"A carousel teaching one Philosophy & Big Ideas idea — one point per slide, example on each.","slug":"philosophy-and-big-ideas","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Study & Test Prep","angle":"A 30-second Reel explaining Study & Test Prep like the viewer has never heard of it.","slug":"study-and-test-prep","stats":{"any":1000,"core":1000,"primary":0}}]},{"id":"film-tv-animation","name":"Film, TV & Animation","kicker":"Instagram niche","blurb":"A take plus a moment. Label spoilers, credit the title, and put the name on screen.","items":[{"name":"Animation","angle":"A 20-second take on Animation: verdict first, one scene or detail as proof.","slug":"animation","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Movies & Film","angle":"Carousel on Movies & Film — what to watch, skip, or rewatch, and why.","slug":"movies-and-film","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"TV Shows & Series","angle":"Break down one moment from TV Shows & Series: the shot, the line, or the edit that made it work.","slug":"tv-shows-and-series","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"3D Animation & CGI","angle":"A 20-second take on 3D Animation & CGI: verdict first, one scene or detail as proof.","slug":"3d-animation-and-cgi","stats":{"any":1000,"core":1000,"primary":797}},{"name":"Actors, Hosts & TV Personalities","angle":"Carousel on Actors, Hosts & TV Personalities — what to watch, skip, or rewatch, and why.","slug":"actors-and-tv-personalities","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Anime & Manga","angle":"Break down one moment from Anime & Manga: the shot, the line, or the edit that made it work.","slug":"anime-and-manga","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Bollywood & Indian Cinema","angle":"A 20-second take on Bollywood & Indian Cinema: verdict first, one scene or detail as proof.","slug":"bollywood-and-indian-cinema","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Comics & Superheroes","angle":"Carousel on Comics & Superheroes — what to watch, skip, or rewatch, and why.","slug":"comics-and-superheroes","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Cosplay","angle":"Break down one moment from Cosplay: the shot, the line, or the edit that made it work.","slug":"cosplay","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Fan Content & Fandoms","angle":"A 20-second take on Fan Content & Fandoms: verdict first, one scene or detail as proof.","slug":"fan-content-and-fandoms","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"K-Dramas & Asian Dramas","angle":"Carousel on K-Dramas & Asian Dramas — what to watch, skip, or rewatch, and why.","slug":"k-dramas-and-asian-dramas","stats":{"any":1000,"core":1000,"primary":337}},{"name":"Movie & TV Reviews","angle":"Break down one moment from Movie & TV Reviews: the shot, the line, or the edit that made it work.","slug":"movie-and-tv-reviews","stats":{"any":1000,"core":1000,"primary":3}},{"name":"Movie Clips & Scenes","angle":"A 20-second take on Movie Clips & Scenes: verdict first, one scene or detail as proof.","slug":"movie-clips-and-scenes","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Nollywood & African Cinema","angle":"Carousel on Nollywood & African Cinema — what to watch, skip, or rewatch, and why.","slug":"nollywood-and-african-cinema","stats":{"any":1000,"core":865,"primary":13}},{"name":"Reality TV & Competition Shows","angle":"Break down one moment from Reality TV & Competition Shows: the shot, the line, or the edit that made it work.","slug":"reality-tv-and-competition-shows","stats":{"any":1000,"core":1000,"primary":10}},{"name":"Sci-Fi & Fantasy","angle":"A 20-second take on Sci-Fi & Fantasy: verdict first, one scene or detail as proof.","slug":"sci-fi-and-fantasy","stats":{"any":1000,"core":1000,"primary":458}},{"name":"Short Films & Indie Productions","angle":"Carousel on Short Films & Indie Productions — what to watch, skip, or rewatch, and why.","slug":"short-films-and-indie-productions","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Stop Motion","angle":"Break down one moment from Stop Motion: the shot, the line, or the edit that made it work.","slug":"stop-motion","stats":{"any":1000,"core":1000,"primary":109}},{"name":"Telenovelas & Soap Operas","angle":"A 20-second take on Telenovelas & Soap Operas: verdict first, one scene or detail as proof.","slug":"telenovelas-and-soap-operas","stats":{"any":314,"core":246,"primary":23}},{"name":"Trailers & Film News","angle":"Carousel on Trailers & Film News — what to watch, skip, or rewatch, and why.","slug":"trailers-and-film-news","stats":{"any":1000,"core":1000,"primary":5}}]},{"id":"food-drink","name":"Food & Drink","kicker":"Instagram niche","blurb":"Hands, sound, and the first bite. Recipes that fit a real weeknight win.","items":[{"name":"Food & Cooking","angle":"Hands-only Reel on Food & Cooking: steps in order, timings on screen, first bite at the end.","slug":"food-and-cooking","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"African Cooking","angle":"A carousel recipe or guide for African Cooking people can save and cook from this week.","slug":"african-cooking","stats":{"any":1000,"core":1000,"primary":33}},{"name":"Baking & Desserts","angle":"Taste-test Baking & Desserts on camera: price, verdict, and whether you would order or make it again.","slug":"baking-and-desserts","stats":{"any":1000,"core":1000,"primary":99}},{"name":"Coffee & Beverages","angle":"Hands-only Reel on Coffee & Beverages: steps in order, timings on screen, first bite at the end.","slug":"coffee-and-beverages","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"East Asian Cooking","angle":"A carousel recipe or guide for East Asian Cooking people can save and cook from this week.","slug":"east-asian-cooking","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Grilling & Outdoor Cooking","angle":"Taste-test Grilling & Outdoor Cooking on camera: price, verdict, and whether you would order or make it again.","slug":"grilling-and-outdoor-cooking","stats":{"any":1000,"core":1000,"primary":100}},{"name":"Healthy Eating & Diets","angle":"Hands-only Reel on Healthy Eating & Diets: steps in order, timings on screen, first bite at the end.","slug":"healthy-eating-and-diets","stats":{"any":1000,"core":1000,"primary":39}},{"name":"Indian & South Asian Cooking","angle":"A carousel recipe or guide for Indian & South Asian Cooking people can save and cook from this week.","slug":"indian-and-south-asian-cooking","stats":{"any":1000,"core":1000,"primary":20}},{"name":"Latin American Cooking","angle":"Taste-test Latin American Cooking on camera: price, verdict, and whether you would order or make it again.","slug":"latin-american-cooking","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Middle Eastern & Mediterranean Cooking","angle":"Hands-only Reel on Middle Eastern & Mediterranean Cooking: steps in order, timings on screen, first bite at the end.","slug":"middle-eastern-and-mediterranean-cooking","stats":{"any":1000,"core":1000,"primary":1}},{"name":"Mukbang & Eating Shows","angle":"A carousel recipe or guide for Mukbang & Eating Shows people can save and cook from this week.","slug":"mukbang-and-eating-shows","stats":{"any":1000,"core":1000,"primary":7}},{"name":"Recipes & Home Cooking","angle":"Taste-test Recipes & Home Cooking on camera: price, verdict, and whether you would order or make it again.","slug":"recipes-and-home-cooking","stats":{"any":1000,"core":1000,"primary":33}},{"name":"Restaurant & Food Reviews","angle":"Hands-only Reel on Restaurant & Food Reviews: steps in order, timings on screen, first bite at the end.","slug":"restaurant-and-food-reviews","stats":{"any":1000,"core":1000,"primary":5}},{"name":"Street Food & Food Travel","angle":"A carousel recipe or guide for Street Food & Food Travel people can save and cook from this week.","slug":"street-food-and-food-travel","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Village & Traditional Cooking","angle":"Taste-test Village & Traditional Cooking on camera: price, verdict, and whether you would order or make it again.","slug":"village-and-traditional-cooking","stats":{"any":1000,"core":1000,"primary":0}}]},{"id":"formats","name":"Formats","kicker":"Instagram niche","blurb":"The format is the lane. Pick a format first, then feed it any topic you know.","items":[{"name":"Aesthetic & Moodboard Pages","angle":"Build one repeatable series in this format: Aesthetic & Moodboard Pages, same structure every post.","slug":"aesthetic-and-moodboard-pages","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"AI-Generated Content","angle":"Use AI-Generated Content as your main format for 30 days — one topic, this packaging, daily.","slug":"ai-generated-content","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"ASMR","angle":"A test post in ASMR: hook in the first second, payoff looped at the end.","slug":"asmr","stats":{"any":1000,"core":1000,"primary":176}},{"name":"Curation & Repost Pages","angle":"Build one repeatable series in this format: Curation & Repost Pages, same structure every post.","slug":"curation-and-repost-pages","stats":{"any":1000,"core":1000,"primary":731}},{"name":"Edits & Montages","angle":"Use Edits & Montages as your main format for 30 days — one topic, this packaging, daily.","slug":"edits-and-montages","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Giveaways & Contests","angle":"A test post in Giveaways & Contests: hook in the first second, payoff looped at the end.","slug":"giveaways-and-contests","stats":{"any":1000,"core":1000,"primary":210}},{"name":"Oddly Satisfying & Sensory","angle":"Build one repeatable series in this format: Oddly Satisfying & Sensory, same structure every post.","slug":"oddly-satisfying-and-sensory","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Podcast Clips & Interviews","angle":"Use Podcast Clips & Interviews as your main format for 30 days — one topic, this packaging, daily.","slug":"podcasts-and-interviews","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Product Reviews","angle":"A test post in Product Reviews: hook in the first second, payoff looped at the end.","slug":"product-reviews","stats":{"any":1000,"core":1000,"primary":68}},{"name":"Quotes & Motivation Pages","angle":"Build one repeatable series in this format: Quotes & Motivation Pages, same structure every post.","slug":"quotes-and-motivation-pages","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Street Interviews","angle":"Use Street Interviews as your main format for 30 days — one topic, this packaging, daily.","slug":"street-interviews","stats":{"any":1000,"core":581,"primary":1}},{"name":"Tutorials & How-To","angle":"A test post in Tutorials & How-To: hook in the first second, payoff looped at the end.","slug":"tutorials-and-how-to","stats":{"any":1000,"core":1000,"primary":64}},{"name":"Unboxings & Hauls","angle":"Build one repeatable series in this format: Unboxings & Hauls, same structure every post.","slug":"unboxings-and-hauls","stats":{"any":1000,"core":1000,"primary":194}}]},{"id":"gaming","name":"Gaming","kicker":"Instagram niche","blurb":"Show the decision, not just the win. Name the game, mode, and level on screen.","items":[{"name":"Gaming","angle":"A clip from Gaming showing one decision — game, mode, and rank on screen.","slug":"gaming","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Battle Royale Games","angle":"Tutorial Reel on Battle Royale Games: the mistake, the fix, the replay at full speed.","slug":"battle-royale-games","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Call of Duty","angle":"Carousel on Call of Duty: settings, loadout, or strategy people can copy exactly.","slug":"call-of-duty","stats":{"any":1000,"core":1000,"primary":12}},{"name":"Chess","angle":"A clip from Chess showing one decision — game, mode, and rank on screen.","slug":"chess","stats":{"any":1000,"core":1000,"primary":610}},{"name":"Clash & Supercell Games","angle":"Tutorial Reel on Clash & Supercell Games: the mistake, the fix, the replay at full speed.","slug":"clash-and-supercell-games","stats":{"any":894,"core":774,"primary":0}},{"name":"Counter-Strike","angle":"Carousel on Counter-Strike: settings, loadout, or strategy people can copy exactly.","slug":"counter-strike","stats":{"any":1000,"core":1000,"primary":4}},{"name":"Esports & Competitive Gaming","angle":"A clip from Esports & Competitive Gaming showing one decision — game, mode, and rank on screen.","slug":"esports-and-competitive-gaming","stats":{"any":1000,"core":1000,"primary":374}},{"name":"Fighting Games","angle":"Tutorial Reel on Fighting Games: the mistake, the fix, the replay at full speed.","slug":"fighting-games","stats":{"any":1000,"core":1000,"primary":41}},{"name":"First-Person Shooters","angle":"Carousel on First-Person Shooters: settings, loadout, or strategy people can copy exactly.","slug":"first-person-shooters","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Football Games & EA FC","angle":"A clip from Football Games & EA FC showing one decision — game, mode, and rank on screen.","slug":"football-games-and-ea-fc","stats":{"any":1000,"core":1000,"primary":3}},{"name":"Fortnite","angle":"Tutorial Reel on Fortnite: the mistake, the fix, the replay at full speed.","slug":"fortnite","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Free Fire","angle":"Carousel on Free Fire: settings, loadout, or strategy people can copy exactly.","slug":"free-fire","stats":{"any":1000,"core":1000,"primary":3}},{"name":"Game Development & Modding","angle":"A clip from Game Development & Modding showing one decision — game, mode, and rank on screen.","slug":"game-development-and-modding","stats":{"any":1000,"core":1000,"primary":86}},{"name":"Gaming Clips & Funny Moments","angle":"Tutorial Reel on Gaming Clips & Funny Moments: the mistake, the fix, the replay at full speed.","slug":"gaming-clips-and-funny-moments","stats":{"any":1000,"core":1000,"primary":268}},{"name":"Gaming News & Reviews","angle":"Carousel on Gaming News & Reviews: settings, loadout, or strategy people can copy exactly.","slug":"gaming-news-and-reviews","stats":{"any":1000,"core":1000,"primary":315}},{"name":"Genshin & Gacha Games","angle":"A clip from Genshin & Gacha Games showing one decision — game, mode, and rank on screen.","slug":"genshin-and-gacha-games","stats":{"any":1000,"core":1000,"primary":2}},{"name":"Grand Theft Auto","angle":"Tutorial Reel on Grand Theft Auto: the mistake, the fix, the replay at full speed.","slug":"grand-theft-auto","stats":{"any":1000,"core":1000,"primary":2}},{"name":"Horror Games","angle":"Carousel on Horror Games: settings, loadout, or strategy people can copy exactly.","slug":"horror-games","stats":{"any":1000,"core":1000,"primary":227}},{"name":"Indie Games","angle":"A clip from Indie Games showing one decision — game, mode, and rank on screen.","slug":"indie-games","stats":{"any":1000,"core":1000,"primary":11}},{"name":"League of Legends & MOBAs","angle":"Tutorial Reel on League of Legends & MOBAs: the mistake, the fix, the replay at full speed.","slug":"league-of-legends-and-mobas","stats":{"any":1000,"core":1000,"primary":56}},{"name":"Minecraft","angle":"Carousel on Minecraft: settings, loadout, or strategy people can copy exactly.","slug":"minecraft","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Mobile Gaming","angle":"A clip from Mobile Gaming showing one decision — game, mode, and rank on screen.","slug":"mobile-gaming","stats":{"any":1000,"core":1000,"primary":42}},{"name":"Mobile Legends & Mobile MOBAs","angle":"Tutorial Reel on Mobile Legends & Mobile MOBAs: the mistake, the fix, the replay at full speed.","slug":"mobile-legends-and-mobile-mobas","stats":{"any":900,"core":704,"primary":7}},{"name":"Nintendo Games","angle":"Carousel on Nintendo Games: settings, loadout, or strategy people can copy exactly.","slug":"nintendo-games","stats":{"any":1000,"core":1000,"primary":1}},{"name":"Pokémon","angle":"A clip from Pokémon showing one decision — game, mode, and rank on screen.","slug":"pokemon","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"PUBG & Battlegrounds Mobile","angle":"Tutorial Reel on PUBG & Battlegrounds Mobile: the mistake, the fix, the replay at full speed.","slug":"pubg-and-battlegrounds-mobile","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Retro & Classic Gaming","angle":"Carousel on Retro & Classic Gaming: settings, loadout, or strategy people can copy exactly.","slug":"retro-and-classic-gaming","stats":{"any":1000,"core":1000,"primary":59}},{"name":"Roblox","angle":"A clip from Roblox showing one decision — game, mode, and rank on screen.","slug":"roblox","stats":{"any":1000,"core":1000,"primary":2}},{"name":"RPGs & Adventure Games","angle":"Tutorial Reel on RPGs & Adventure Games: the mistake, the fix, the replay at full speed.","slug":"rpgs-and-adventure-games","stats":{"any":1000,"core":1000,"primary":343}},{"name":"Sandbox & Survival Games","angle":"Carousel on Sandbox & Survival Games: settings, loadout, or strategy people can copy exactly.","slug":"sandbox-and-survival-games","stats":{"any":1000,"core":1000,"primary":2}},{"name":"Sports & Racing Games","angle":"A clip from Sports & Racing Games showing one decision — game, mode, and rank on screen.","slug":"sports-and-racing-games","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Strategy & Simulation Games","angle":"Tutorial Reel on Strategy & Simulation Games: the mistake, the fix, the replay at full speed.","slug":"strategy-and-simulation-games","stats":{"any":1000,"core":1000,"primary":18}},{"name":"The Sims & Life Sims","angle":"Carousel on The Sims & Life Sims: settings, loadout, or strategy people can copy exactly.","slug":"the-sims-and-life-sims","stats":{"any":1000,"core":1000,"primary":664}},{"name":"Valorant","angle":"A clip from Valorant showing one decision — game, mode, and rank on screen.","slug":"valorant","stats":{"any":1000,"core":1000,"primary":3}},{"name":"VR Gaming","angle":"Tutorial Reel on VR Gaming: the mistake, the fix, the replay at full speed.","slug":"vr-gaming","stats":{"any":1000,"core":1000,"primary":73}},{"name":"War & Military Games","angle":"Carousel on War & Military Games: settings, loadout, or strategy people can copy exactly.","slug":"war-and-military-games","stats":{"any":1000,"core":1000,"primary":152}}]},{"id":"health-fitness","name":"Health & Fitness","kicker":"Instagram niche","blurb":"Form first, claims last. One move, one cue, one reason it matters.","items":[{"name":"Fitness & Workouts","angle":"One Fitness & Workouts drill on camera: form cue on screen, common cheat shown beside it.","slug":"fitness-and-workouts","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Health & Wellness","angle":"A carousel on Health & Wellness — the plan, the progression, and who it is not for.","slug":"health-and-wellness","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Addiction & Recovery","angle":"Film a real Addiction & Recovery session, not a highlight: the hard set stays in.","slug":"addiction-and-recovery","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Calisthenics & Street Workout","angle":"One Calisthenics & Street Workout drill on camera: form cue on screen, common cheat shown beside it.","slug":"calisthenics-and-street-workout","stats":{"any":1000,"core":1000,"primary":175}},{"name":"Chronic Illness & Disability Life","angle":"A carousel on Chronic Illness & Disability Life — the plan, the progression, and who it is not for.","slug":"chronic-illness-and-disability-life","stats":{"any":1000,"core":1000,"primary":176}},{"name":"Gym & Bodybuilding","angle":"Film a real Gym & Bodybuilding session, not a highlight: the hard set stays in.","slug":"gym-and-bodybuilding","stats":{"any":1000,"core":1000,"primary":938}},{"name":"Medical & Health Education","angle":"One Medical & Health Education drill on camera: form cue on screen, common cheat shown beside it.","slug":"medical-and-health-education","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Mental Health & Wellbeing","angle":"A carousel on Mental Health & Wellbeing — the plan, the progression, and who it is not for.","slug":"mental-health-and-wellbeing","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Nutrition & Diet","angle":"Film a real Nutrition & Diet session, not a highlight: the hard set stays in.","slug":"nutrition-and-diet","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Physical Therapy & Rehab","angle":"One Physical Therapy & Rehab drill on camera: form cue on screen, common cheat shown beside it.","slug":"physical-therapy-and-rehab","stats":{"any":1000,"core":1000,"primary":169}},{"name":"Running & Endurance","angle":"A carousel on Running & Endurance — the plan, the progression, and who it is not for.","slug":"running-and-endurance","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Traditional & Alternative Medicine","angle":"Film a real Traditional & Alternative Medicine session, not a highlight: the hard set stays in.","slug":"traditional-and-alternative-medicine","stats":{"any":1000,"core":1000,"primary":55}},{"name":"Yoga & Pilates","angle":"One Yoga & Pilates drill on camera: form cue on screen, common cheat shown beside it.","slug":"yoga-and-pilates","stats":{"any":1000,"core":1000,"primary":1000}}]},{"id":"history-documentary","name":"History & Documentary","kicker":"Instagram niche","blurb":"One object, one date, one detail people can repeat at dinner.","items":[{"name":"History","angle":"A Reel on History: one date, one person or place, the detail textbooks skip.","slug":"history","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Ancient History & Civilizations","angle":"Carousel on Ancient History & Civilizations — photo, fact, source vibe, and a question to comment.","slug":"ancient-history-and-civilizations","stats":{"any":1000,"core":1000,"primary":286}},{"name":"Archaeology & Paleontology","angle":"Tell the story of Archaeology & Paleontology in 30 seconds, cold open on the strangest detail.","slug":"archaeology-and-paleontology","stats":{"any":1000,"core":1000,"primary":19}},{"name":"Biographies & Life Stories","angle":"A Reel on Biographies & Life Stories: one date, one person or place, the detail textbooks skip.","slug":"biographies-and-life-stories","stats":{"any":1000,"core":1000,"primary":290}}]},{"id":"hobbies-collecting","name":"Hobbies & Collecting","kicker":"Instagram niche","blurb":"Show the collection growing. The hunt and the story beat the shelf shot.","items":[{"name":"Hobbies & Collecting","angle":"Show one piece from Hobbies & Collecting: where you found it, what you paid, why it stays.","slug":"hobbies-and-collecting","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Coins, Stamps & Antiques","angle":"A Reel on Coins, Stamps & Antiques for beginners — start here, avoid this, spend money there first.","slug":"coins-stamps-and-antiques","stats":{"any":1000,"core":1000,"primary":439}},{"name":"Collectibles & Trading Cards","angle":"Progress post on Collectibles & Trading Cards: this week vs last week, same angle, same light.","slug":"collectibles-and-trading-cards","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"LEGO & Building Blocks","angle":"Show one piece from LEGO & Building Blocks: where you found it, what you paid, why it stays.","slug":"lego-and-building-blocks","stats":{"any":1000,"core":1000,"primary":113}},{"name":"RC & Scale Models","angle":"A Reel on RC & Scale Models for beginners — start here, avoid this, spend money there first.","slug":"rc-and-scale-models","stats":{"any":1000,"core":1000,"primary":5}},{"name":"Tabletop & Board Games","angle":"Progress post on Tabletop & Board Games: this week vs last week, same angle, same light.","slug":"tabletop-and-board-games","stats":{"any":1000,"core":1000,"primary":704}}]},{"id":"home-diy","name":"Home & DIY","kicker":"Instagram niche","blurb":"Before and after stops the scroll. Name the budget, tools, and time it really took.","items":[{"name":"DIY & Home Improvement","angle":"Before, problem, after: one DIY & Home Improvement job with budget and time in the caption.","slug":"diy-and-home-improvement","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"3D Printing & Maker Projects","angle":"A Reel on 3D Printing & Maker Projects in steps — tools listed first, so people can start today.","slug":"3d-printing-and-maker-projects","stats":{"any":1000,"core":1000,"primary":967}},{"name":"Cleaning & Organization","angle":"Carousel on Cleaning & Organization: measurements, materials, and the mistake to avoid.","slug":"cleaning-and-organization","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Crafts & Handmade","angle":"Before, problem, after: one Crafts & Handmade job with budget and time in the caption.","slug":"crafts-and-handmade","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Electrical & Wiring","angle":"A Reel on Electrical & Wiring in steps — tools listed first, so people can start today.","slug":"electrical-and-wiring","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Electronics & Arduino Projects","angle":"Carousel on Electronics & Arduino Projects: measurements, materials, and the mistake to avoid.","slug":"electronics-and-arduino-projects","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Gardening & Plants","angle":"Before, problem, after: one Gardening & Plants job with budget and time in the caption.","slug":"gardening-and-plants","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Home & Interior Design","angle":"A Reel on Home & Interior Design in steps — tools listed first, so people can start today.","slug":"home-and-interior-design","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Plumbing & HVAC","angle":"Carousel on Plumbing & HVAC: measurements, materials, and the mistake to avoid.","slug":"plumbing-and-hvac","stats":{"any":1000,"core":1000,"primary":924}},{"name":"Restoration & Repair","angle":"Before, problem, after: one Restoration & Repair job with budget and time in the caption.","slug":"restoration-and-repair","stats":{"any":1000,"core":1000,"primary":116}},{"name":"Sewing & Fiber Arts","angle":"A Reel on Sewing & Fiber Arts in steps — tools listed first, so people can start today.","slug":"sewing-and-fiber-arts","stats":{"any":1000,"core":1000,"primary":113}},{"name":"Tools & Machinery","angle":"Carousel on Tools & Machinery: measurements, materials, and the mistake to avoid.","slug":"tools-and-machinery","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Trades & Construction","angle":"Before, problem, after: one Trades & Construction job with budget and time in the caption.","slug":"trades-and-construction","stats":{"any":1000,"core":1000,"primary":708}},{"name":"Welding & Metalwork","angle":"A Reel on Welding & Metalwork in steps — tools listed first, so people can start today.","slug":"welding-and-metalwork","stats":{"any":1000,"core":1000,"primary":241}},{"name":"Woodworking","angle":"Carousel on Woodworking: measurements, materials, and the mistake to avoid.","slug":"woodworking","stats":{"any":1000,"core":1000,"primary":14}}]},{"id":"horror-paranormal","name":"Horror & Paranormal","kicker":"Instagram niche","blurb":"Atmosphere over jump scares. Label what is story, what is footage, and what is unknown.","items":[{"name":"Horror & Scary Content","angle":"A slow-build Reel on Horror & Scary Content: one story, one location, no cheap jump scare.","slug":"horror-and-scary-content","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Ghost Hunting & Haunted Places","angle":"Carousel on Ghost Hunting & Haunted Places — the account, the evidence, and what is still unexplained.","slug":"ghost-hunting-and-haunted-places","stats":{"any":1000,"core":778,"primary":0}},{"name":"Paranormal & Mysteries","angle":"Film Paranormal & Mysteries at night with clean audio. Let the silence do the work.","slug":"paranormal-and-mysteries","stats":{"any":1000,"core":1000,"primary":109}}]},{"id":"kids-family","name":"Kids & Family","kicker":"Instagram niche","blurb":"Small, copyable moments. Keep it kind, keep it short, keep the kids' privacy first.","items":[{"name":"Kids & Family","angle":"One copyable Kids & Family moment: the setup, the reaction, the 10-second payoff.","slug":"kids-and-family","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Toys & Play","angle":"A carousel for parents on Toys & Play — simple, kind, and doable this weekend.","slug":"toys-and-play","stats":{"any":1000,"core":1000,"primary":1000}}]},{"id":"lifestyle","name":"Lifestyle","kicker":"Instagram niche","blurb":"A repeatable daily ritual beats a highlight reel. Same time, same frame, every day.","items":[{"name":"Lifestyle & Daily Life","angle":"A day-in-the-life Reel built around Lifestyle & Daily Life, one through-line from morning to night.","slug":"vlogs-and-daily-life","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Couples & Relationships","angle":"Carousel on Couples & Relationships: the routine, the products or places, the honest cost.","slug":"couples-and-relationships","stats":{"any":1000,"core":1000,"primary":10}},{"name":"Dating & Relationship Advice","angle":"Post Dating & Relationship Advice at the same time daily — consistency is the format here.","slug":"dating-and-relationship-advice","stats":{"any":1000,"core":1000,"primary":462}},{"name":"Expat & Living Abroad","angle":"A day-in-the-life Reel built around Expat & Living Abroad, one through-line from morning to night.","slug":"expat-and-living-abroad","stats":{"any":1000,"core":1000,"primary":84}},{"name":"Family Life","angle":"Carousel on Family Life: the routine, the products or places, the honest cost.","slug":"family-vlogs","stats":{"any":1000,"core":1000,"primary":1}},{"name":"Lifestyle Influencers & Creators","angle":"Post Lifestyle Influencers & Creators at the same time daily — consistency is the format here.","slug":"lifestyle-influencers","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Luxury Lifestyle","angle":"A day-in-the-life Reel built around Luxury Lifestyle, one through-line from morning to night.","slug":"luxury-lifestyle","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Motivation & Inspiration","angle":"Carousel on Motivation & Inspiration: the routine, the products or places, the honest cost.","slug":"motivation-and-inspiration","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Nightlife & Club Culture","angle":"Post Nightlife & Club Culture at the same time daily — consistency is the format here.","slug":"nightlife-and-club-culture","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Parenting & Pregnancy","angle":"A day-in-the-life Reel built around Parenting & Pregnancy, one through-line from morning to night.","slug":"parenting-and-pregnancy","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Productivity & Self-Improvement","angle":"Carousel on Productivity & Self-Improvement: the routine, the products or places, the honest cost.","slug":"productivity-and-self-improvement","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Student Life","angle":"Post Student Life at the same time daily — consistency is the format here.","slug":"student-life","stats":{"any":1000,"core":1000,"primary":42}},{"name":"Village & Rural Life","angle":"A day-in-the-life Reel built around Village & Rural Life, one through-line from morning to night.","slug":"village-and-rural-life","stats":{"any":1000,"core":1000,"primary":6}},{"name":"Weddings & Events","angle":"Carousel on Weddings & Events: the routine, the products or places, the honest cost.","slug":"weddings-and-events","stats":{"any":1000,"core":1000,"primary":1000}}]},{"id":"music","name":"Music","kicker":"Instagram niche","blurb":"Hook in the first two seconds. Put the song, genre, or instrument name on screen.","items":[{"name":"Music","angle":"A 15-second hook from Music: performance first, name and genre on screen.","slug":"music","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Afrobeats & African Music","angle":"Carousel on Afrobeats & African Music — what to listen to, play, or learn first, and why.","slug":"afrobeats-and-african-music","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Bachata, Salsa & Cumbia","angle":"Film Bachata, Salsa & Cumbia live or in practice: one take, room sound left in.","slug":"bachata-salsa-and-cumbia","stats":{"any":1000,"core":1000,"primary":79}},{"name":"Bhojpuri Music","angle":"A 15-second hook from Bhojpuri Music: performance first, name and genre on screen.","slug":"bhojpuri-music","stats":{"any":445,"core":355,"primary":4}},{"name":"Bollywood & South Asian Music","angle":"Carousel on Bollywood & South Asian Music — what to listen to, play, or learn first, and why.","slug":"bollywood-and-south-asian-music","stats":{"any":1000,"core":1000,"primary":444}},{"name":"Classical & Instrumental","angle":"Film Classical & Instrumental live or in practice: one take, room sound left in.","slug":"classical-and-instrumental","stats":{"any":1000,"core":1000,"primary":259}},{"name":"Country & Folk","angle":"A 15-second hook from Country & Folk: performance first, name and genre on screen.","slug":"country-and-folk","stats":{"any":1000,"core":1000,"primary":214}},{"name":"Covers & Remixes","angle":"Carousel on Covers & Remixes — what to listen to, play, or learn first, and why.","slug":"covers-and-remixes","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Dangdut & Indonesian Pop","angle":"Film Dangdut & Indonesian Pop live or in practice: one take, room sound left in.","slug":"dangdut-and-indonesian-pop","stats":{"any":3,"core":3,"primary":0}},{"name":"Devotional & Worship Music","angle":"A 15-second hook from Devotional & Worship Music: performance first, name and genre on screen.","slug":"devotional-and-worship-music","stats":{"any":1000,"core":1000,"primary":405}},{"name":"Electronic & Dance","angle":"Carousel on Electronic & Dance — what to listen to, play, or learn first, and why.","slug":"electronic-and-dance","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Gospel Music","angle":"Film Gospel Music live or in practice: one take, room sound left in.","slug":"gospel-music","stats":{"any":1000,"core":1000,"primary":15}},{"name":"Hip-Hop & Rap","angle":"A 15-second hook from Hip-Hop & Rap: performance first, name and genre on screen.","slug":"hip-hop-and-rap","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Indie & Alternative","angle":"Carousel on Indie & Alternative — what to listen to, play, or learn first, and why.","slug":"indie-and-alternative","stats":{"any":1000,"core":1000,"primary":30}},{"name":"Instrument Lessons & Music Theory","angle":"Film Instrument Lessons & Music Theory live or in practice: one take, room sound left in.","slug":"instrument-lessons-and-music-theory","stats":{"any":1000,"core":1000,"primary":30}},{"name":"J-Pop & Anime Music","angle":"A 15-second hook from J-Pop & Anime Music: performance first, name and genre on screen.","slug":"j-pop-and-anime-music","stats":{"any":1000,"core":1000,"primary":29}},{"name":"Jazz & R&B","angle":"Carousel on Jazz & R&B — what to listen to, play, or learn first, and why.","slug":"jazz-and-rnb","stats":{"any":1000,"core":1000,"primary":146}},{"name":"K-Pop","angle":"Film K-Pop live or in practice: one take, room sound left in.","slug":"k-pop","stats":{"any":1000,"core":1000,"primary":660}},{"name":"Latin Music","angle":"A 15-second hook from Latin Music: performance first, name and genre on screen.","slug":"latin-music","stats":{"any":1000,"core":1000,"primary":29}},{"name":"Live Music & Performances","angle":"Carousel on Live Music & Performances — what to listen to, play, or learn first, and why.","slug":"live-music-and-performances","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Lo-fi & Ambient","angle":"Film Lo-fi & Ambient live or in practice: one take, room sound left in.","slug":"lo-fi-and-ambient","stats":{"any":1000,"core":1000,"primary":43}},{"name":"Mandopop & C-Pop","angle":"A 15-second hook from Mandopop & C-Pop: performance first, name and genre on screen.","slug":"mandopop-and-c-pop","stats":{"any":67,"core":42,"primary":1}},{"name":"Music Production & DJing","angle":"Carousel on Music Production & DJing — what to listen to, play, or learn first, and why.","slug":"music-production-and-djing","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Phonk & Slowed Reverb","angle":"Film Phonk & Slowed Reverb live or in practice: one take, room sound left in.","slug":"phonk-and-slowed-reverb","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Pop Music","angle":"A 15-second hook from Pop Music: performance first, name and genre on screen.","slug":"pop-music","stats":{"any":1000,"core":1000,"primary":389}},{"name":"Punjabi Music","angle":"Carousel on Punjabi Music — what to listen to, play, or learn first, and why.","slug":"punjabi-music","stats":{"any":1000,"core":1000,"primary":2}},{"name":"Reggae & Dancehall","angle":"Film Reggae & Dancehall live or in practice: one take, room sound left in.","slug":"reggae-and-dancehall","stats":{"any":1000,"core":1000,"primary":3}},{"name":"Reggaeton & Latin Urban","angle":"A 15-second hook from Reggaeton & Latin Urban: performance first, name and genre on screen.","slug":"reggaeton-and-latin-urban","stats":{"any":1000,"core":1000,"primary":33}},{"name":"Regional Mexican & Banda","angle":"Carousel on Regional Mexican & Banda — what to listen to, play, or learn first, and why.","slug":"regional-mexican-and-banda","stats":{"any":522,"core":442,"primary":2}},{"name":"Rock & Metal","angle":"Film Rock & Metal live or in practice: one take, room sound left in.","slug":"rock-and-metal","stats":{"any":1000,"core":1000,"primary":442}}]},{"id":"nature-environment","name":"Nature & Environment","kicker":"Instagram niche","blurb":"Name the place, species, and season. Generic pretty scenery does not get saved.","items":[{"name":"Nature & Environment","angle":"A Reel on Nature & Environment: place, species or phenomenon named, season on screen.","slug":"nature-and-environment","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Drone & Aerial Videos","angle":"Carousel on Drone & Aerial Videos — what you saw, where exactly, and when to go.","slug":"drone-and-aerial-videos","stats":{"any":1000,"core":1000,"primary":52}},{"name":"Environment & Climate","angle":"Film Environment & Climate at the best hour and say why that hour matters.","slug":"environment-and-climate","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Weather & Natural Events","angle":"A Reel on Weather & Natural Events: place, species or phenomenon named, season on screen.","slug":"weather-and-natural-events","stats":{"any":1000,"core":1000,"primary":168}},{"name":"Wildlife & Nature","angle":"Carousel on Wildlife & Nature — what you saw, where exactly, and when to go.","slug":"wildlife-and-nature","stats":{"any":1000,"core":1000,"primary":60}}]},{"id":"news-politics-society","name":"News, Politics & Society","kicker":"Instagram niche","blurb":"Speed plus a clear take. Say what changed, cite the source, date the post.","items":[{"name":"News & Current Events","angle":"A 30-second brief on News & Current Events: what changed today, source named, take in the last line.","slug":"news-and-current-events","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Politics & Commentary","angle":"Carousel on Politics & Commentary — the fact, the context, and what happens next.","slug":"politics-and-commentary","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Society & Culture","angle":"Talk to camera on Society & Culture: date on screen, no old clips passed off as new.","slug":"society-and-culture","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Charity & Humanitarian Work","angle":"A 30-second brief on Charity & Humanitarian Work: what changed today, source named, take in the last line.","slug":"charity-and-humanitarian-work","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Crime & Police News","angle":"Carousel on Crime & Police News — the fact, the context, and what happens next.","slug":"crime-and-police-news","stats":{"any":1000,"core":1000,"primary":892}},{"name":"Cultural Traditions & Festivals","angle":"Talk to camera on Cultural Traditions & Festivals: date on screen, no old clips passed off as new.","slug":"cultural-traditions-and-festivals","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Law & Legal","angle":"A 30-second brief on Law & Legal: what changed today, source named, take in the last line.","slug":"law-and-legal","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Local & Regional News","angle":"Carousel on Local & Regional News — the fact, the context, and what happens next.","slug":"local-and-regional-news","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Military & Defense","angle":"Talk to camera on Military & Defense: date on screen, no old clips passed off as new.","slug":"military-and-defense","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Social Issues & Activism","angle":"A 30-second brief on Social Issues & Activism: what changed today, source named, take in the last line.","slug":"social-issues-and-activism","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"True Crime","angle":"Carousel on True Crime — the fact, the context, and what happens next.","slug":"true-crime","stats":{"any":1000,"core":1000,"primary":734}},{"name":"World Affairs & Geopolitics","angle":"Talk to camera on World Affairs & Geopolitics: date on screen, no old clips passed off as new.","slug":"world-affairs-and-geopolitics","stats":{"any":1000,"core":1000,"primary":365}}]},{"id":"outdoors-adventure","name":"Outdoors & Adventure","kicker":"Instagram niche","blurb":"The place, the kit, and the safety call. Film the walk in, not just the summit.","items":[{"name":"Outdoors & Adventure","angle":"Film Outdoors & Adventure on location: kit list in the caption, safety call on screen.","slug":"outdoors-and-adventure","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Bushcraft & Survival","angle":"A Reel on Bushcraft & Survival from start to finish — the walk in counts, not just the view.","slug":"bushcraft-and-survival","stats":{"any":1000,"core":1000,"primary":104}},{"name":"Camping & Hiking","angle":"Carousel on Camping & Hiking: where, distance, cost, and what to bring.","slug":"camping-and-hiking","stats":{"any":1000,"core":1000,"primary":28}},{"name":"Climbing & Mountaineering","angle":"Film Climbing & Mountaineering on location: kit list in the caption, safety call on screen.","slug":"climbing-and-mountaineering","stats":{"any":1000,"core":1000,"primary":256}},{"name":"Fishing","angle":"A Reel on Fishing from start to finish — the walk in counts, not just the view.","slug":"fishing","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Hunting & Shooting Sports","angle":"Carousel on Hunting & Shooting Sports: where, distance, cost, and what to bring.","slug":"hunting-and-shooting-sports","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Surfing & Water Sports","angle":"Film Surfing & Water Sports on location: kit list in the caption, safety call on screen.","slug":"surfing-and-water-sports","stats":{"any":1000,"core":1000,"primary":363}}]},{"id":"personal-growth","name":"Personal Growth","kicker":"Instagram niche","blurb":"One practice, filmed on a normal day — not a quote over a sunset.","items":[{"name":"Personal Growth","angle":"Film one real practice from Personal Growth on a normal day, not a staged morning.","slug":"self-improvement","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Body Positivity & Self-Love","angle":"A carousel on Body Positivity & Self-Love: the habit, the trigger, what changed after 7 days.","slug":"body-positivity-and-self-love","stats":{"any":1000,"core":1000,"primary":177}},{"name":"Manifestation & Law of Attraction","angle":"Talk honestly about Manifestation & Law of Attraction: what failed first, then what worked.","slug":"manifestation-and-law-of-attraction","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Public Speaking & Communication","angle":"Film one real practice from Public Speaking & Communication on a normal day, not a staged morning.","slug":"public-speaking-and-communication","stats":{"any":1000,"core":1000,"primary":93}}]},{"id":"pets-animals","name":"Pets & Animals","kicker":"Instagram niche","blurb":"Faces, routines, and care. A named animal posted daily becomes a character people follow.","items":[{"name":"Pets & Animals","angle":"A daily Reel on Pets & Animals: same routine, named animal, feeling in the caption.","slug":"pets-and-animals","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Animal Rescue & Care","angle":"Carousel on Animal Rescue & Care — care basics first, cute second, species named clearly.","slug":"animal-rescue-and-care","stats":{"any":1000,"core":1000,"primary":79}},{"name":"Birds & Parrots","angle":"Film Birds & Parrots in one honest moment: the trick, the fail, or the nap.","slug":"birds-and-parrots","stats":{"any":1000,"core":1000,"primary":10}},{"name":"Cats","angle":"A daily Reel on Cats: same routine, named animal, feeling in the caption.","slug":"cats","stats":{"any":1000,"core":1000,"primary":180}},{"name":"Dogs","angle":"Carousel on Dogs — care basics first, cute second, species named clearly.","slug":"dogs","stats":{"any":1000,"core":1000,"primary":25}},{"name":"Exotic Pets & Aquariums","angle":"Film Exotic Pets & Aquariums in one honest moment: the trick, the fail, or the nap.","slug":"exotic-pets-and-aquariums","stats":{"any":1000,"core":1000,"primary":25}},{"name":"Horses & Equestrian","angle":"A daily Reel on Horses & Equestrian: same routine, named animal, feeling in the caption.","slug":"horses-and-equestrian","stats":{"any":1000,"core":1000,"primary":1000}}]},{"id":"relaxation-sensory","name":"Relaxation & Sensory","kicker":"Instagram niche","blurb":"Clean audio, slow frames, nothing competing with the sound. Loop it.","items":[{"name":"Relaxation & Sensory","angle":"A loopable Reel on Relaxation & Sensory: clean audio, slow visuals, at least 30 seconds.","slug":"relaxation-and-ambient","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Healing Music & Frequencies","angle":"Carousel is wrong here — post Healing Music & Frequencies as a single calm video people can replay to sleep or study.","slug":"healing-music-and-frequencies","stats":{"any":1000,"core":1000,"primary":86}},{"name":"Nature & Rain Sounds","angle":"Record Nature & Rain Sounds in one take, no talking over the sound.","slug":"nature-and-rain-sounds","stats":{"any":1000,"core":409,"primary":1}},{"name":"Sleep Sounds & White Noise","angle":"A loopable Reel on Sleep Sounds & White Noise: clean audio, slow visuals, at least 30 seconds.","slug":"sleep-sounds-and-white-noise","stats":{"any":1000,"core":1000,"primary":39}}]},{"id":"religion-spirituality","name":"Religion & Spirituality","kicker":"Instagram niche","blurb":"A practice or a teaching, offered without pressure. Consistency builds the community.","items":[{"name":"Religion & Spirituality","angle":"A short teaching or practice from Religion & Spirituality, offered plainly, with the text or source on screen.","slug":"religion-and-spirituality","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Astrology & Tarot","angle":"A daily Reel on Astrology & Tarot: one line, one reflection, same time every day.","slug":"astrology-and-tarot","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Buddhism","angle":"Carousel on Buddhism for beginners — what it means, how it is practised, where to start.","slug":"buddhism","stats":{"any":1000,"core":832,"primary":6}},{"name":"Catholicism","angle":"A short teaching or practice from Catholicism, offered plainly, with the text or source on screen.","slug":"catholicism","stats":{"any":1000,"core":816,"primary":0}},{"name":"Christianity & Bible Teaching","angle":"A daily Reel on Christianity & Bible Teaching: one line, one reflection, same time every day.","slug":"christianity-and-bible-teaching","stats":{"any":1000,"core":1000,"primary":356}},{"name":"Church Services & Live Worship","angle":"Carousel on Church Services & Live Worship for beginners — what it means, how it is practised, where to start.","slug":"church-services-and-live-worship","stats":{"any":1000,"core":1000,"primary":1}},{"name":"Hinduism & Vedic","angle":"A short teaching or practice from Hinduism & Vedic, offered plainly, with the text or source on screen.","slug":"hinduism-and-vedic","stats":{"any":1000,"core":1000,"primary":11}},{"name":"Islam & Quran","angle":"A daily Reel on Islam & Quran: one line, one reflection, same time every day.","slug":"islam-and-quran","stats":{"any":1000,"core":1000,"primary":413}},{"name":"Judaism","angle":"Carousel on Judaism for beginners — what it means, how it is practised, where to start.","slug":"judaism","stats":{"any":1000,"core":1000,"primary":13}},{"name":"Meditation & Mindfulness","angle":"A short teaching or practice from Meditation & Mindfulness, offered plainly, with the text or source on screen.","slug":"meditation-and-mindfulness","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"New Age Spirituality & Energy Healing","angle":"A daily Reel on New Age Spirituality & Energy Healing: one line, one reflection, same time every day.","slug":"new-age-spirituality-and-energy-healing","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Sermons & Religious Teaching","angle":"Carousel on Sermons & Religious Teaching for beginners — what it means, how it is practised, where to start.","slug":"sermons-and-religious-teaching","stats":{"any":1000,"core":1000,"primary":0}},{"name":"Sikhism","angle":"A short teaching or practice from Sikhism, offered plainly, with the text or source on screen.","slug":"sikhism","stats":{"any":740,"core":546,"primary":0}}]},{"id":"science","name":"Science","kicker":"Instagram niche","blurb":"Show the thing working. One idea per Reel, with the result on screen.","items":[{"name":"Science","angle":"An experiment or demo from Science: hypothesis, test, result on screen.","slug":"science","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Biology & Life Sciences","angle":"A 30-second explainer on Biology & Life Sciences using one object already in your house.","slug":"biology-and-life-sciences","stats":{"any":1000,"core":1000,"primary":962}},{"name":"Chemistry","angle":"Carousel on Chemistry — the idea, the diagram, the real-world use.","slug":"chemistry","stats":{"any":1000,"core":1000,"primary":10}},{"name":"Engineering & Inventions","angle":"An experiment or demo from Engineering & Inventions: hypothesis, test, result on screen.","slug":"engineering-and-inventions","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Physics","angle":"A 30-second explainer on Physics using one object already in your house.","slug":"physics","stats":{"any":1000,"core":1000,"primary":50}},{"name":"Science Experiments & Demos","angle":"Carousel on Science Experiments & Demos — the idea, the diagram, the real-world use.","slug":"science-experiments-and-demos","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Space & Astronomy","angle":"An experiment or demo from Space & Astronomy: hypothesis, test, result on screen.","slug":"space-and-astronomy","stats":{"any":1000,"core":1000,"primary":238}}]},{"id":"shopping-products","name":"Shopping & Products","kicker":"Instagram niche","blurb":"Test it in real life, name the price, and say who should skip it.","items":[{"name":"Shopping & Products","angle":"Test Shopping & Products in real life on camera: price on screen, verdict honest.","slug":"shopping-and-products","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Deals & Coupons","angle":"A carousel on Deals & Coupons: best for, skip if, and the cheaper alternative.","slug":"deals-and-coupons","stats":{"any":1000,"core":1000,"primary":72}},{"name":"Wholesale Markets & Sourcing","angle":"Unbox and use Wholesale Markets & Sourcing in the same Reel — first impression after real use only.","slug":"wholesale-markets-and-sourcing","stats":{"any":1000,"core":1000,"primary":985}}]},{"id":"sports","name":"Sports","kicker":"Instagram niche","blurb":"Skill clips and explainers beat score recaps — unless you posted first.","items":[{"name":"Betting & Gambling","angle":"One Betting & Gambling technique in slow motion: the cue, the setup, the result.","slug":"betting-and-gambling","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Sports","angle":"A Reel on Sports from a real session or match — skill first, recap second.","slug":"sports","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"American Football","angle":"Carousel on American Football: the drill, sets or points, and how to measure progress.","slug":"american-football","stats":{"any":1000,"core":1000,"primary":127}},{"name":"Athletics & Olympic Sports","angle":"One Athletics & Olympic Sports technique in slow motion: the cue, the setup, the result.","slug":"athletics-and-olympic-sports","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Badminton & Table Tennis","angle":"A Reel on Badminton & Table Tennis from a real session or match — skill first, recap second.","slug":"badminton-and-table-tennis","stats":{"any":1000,"core":1000,"primary":51}},{"name":"Baseball","angle":"Carousel on Baseball: the drill, sets or points, and how to measure progress.","slug":"baseball","stats":{"any":1000,"core":1000,"primary":22}},{"name":"Basketball","angle":"One Basketball technique in slow motion: the cue, the setup, the result.","slug":"basketball","stats":{"any":1000,"core":1000,"primary":278}},{"name":"Boxing","angle":"A Reel on Boxing from a real session or match — skill first, recap second.","slug":"boxing","stats":{"any":1000,"core":1000,"primary":58}},{"name":"Combat Sports & Martial Arts","angle":"Carousel on Combat Sports & Martial Arts: the drill, sets or points, and how to measure progress.","slug":"combat-sports-and-martial-arts","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Cricket","angle":"One Cricket technique in slow motion: the cue, the setup, the result.","slug":"cricket","stats":{"any":1000,"core":1000,"primary":41}},{"name":"Cycling","angle":"A Reel on Cycling from a real session or match — skill first, recap second.","slug":"cycling","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Extreme & Action Sports","angle":"Carousel on Extreme & Action Sports: the drill, sets or points, and how to measure progress.","slug":"extreme-and-action-sports","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Football (Soccer)","angle":"One Football (Soccer) technique in slow motion: the cue, the setup, the result.","slug":"football-soccer","stats":{"any":1000,"core":1000,"primary":234}},{"name":"Golf","angle":"A Reel on Golf from a real session or match — skill first, recap second.","slug":"golf","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Hockey","angle":"Carousel on Hockey: the drill, sets or points, and how to measure progress.","slug":"hockey","stats":{"any":1000,"core":1000,"primary":4}},{"name":"Kabaddi & Traditional Sports","angle":"One Kabaddi & Traditional Sports technique in slow motion: the cue, the setup, the result.","slug":"kabaddi-and-traditional-sports","stats":{"any":1000,"core":1000,"primary":59}},{"name":"Motorsports & Racing","angle":"A Reel on Motorsports & Racing from a real session or match — skill first, recap second.","slug":"motorsports-and-racing","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Pro Wrestling","angle":"Carousel on Pro Wrestling: the drill, sets or points, and how to measure progress.","slug":"pro-wrestling","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Rugby","angle":"One Rugby technique in slow motion: the cue, the setup, the result.","slug":"rugby","stats":{"any":1000,"core":1000,"primary":552}},{"name":"Sports Highlights & Analysis","angle":"A Reel on Sports Highlights & Analysis from a real session or match — skill first, recap second.","slug":"sports-highlights-and-analysis","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Swimming & Diving","angle":"Carousel on Swimming & Diving: the drill, sets or points, and how to measure progress.","slug":"swimming-and-diving","stats":{"any":1000,"core":1000,"primary":381}},{"name":"Tennis","angle":"One Tennis technique in slow motion: the cue, the setup, the result.","slug":"tennis","stats":{"any":1000,"core":1000,"primary":143}},{"name":"Volleyball","angle":"A Reel on Volleyball from a real session or match — skill first, recap second.","slug":"volleyball","stats":{"any":1000,"core":1000,"primary":0}}]},{"id":"technology","name":"Technology","kicker":"Instagram niche","blurb":"Show it doing one job. Screen recording plus your voice beats a feature list.","items":[{"name":"Technology","angle":"Screen-record Technology doing one job, your voice explaining each click.","slug":"technology","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"AI & Machine Learning","angle":"A Reel on AI & Machine Learning: problem, tool, before and after in 30 seconds.","slug":"ai-and-machine-learning","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Consumer Tech & Gadgets","angle":"Carousel on Consumer Tech & Gadgets — setup steps people can copy, with the settings named.","slug":"consumer-tech-and-gadgets","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Cybersecurity & Hacking","angle":"Screen-record Cybersecurity & Hacking doing one job, your voice explaining each click.","slug":"cybersecurity-and-hacking","stats":{"any":1000,"core":1000,"primary":86}},{"name":"Data Science & Analytics","angle":"A Reel on Data Science & Analytics: problem, tool, before and after in 30 seconds.","slug":"data-science-and-analytics","stats":{"any":1000,"core":1000,"primary":75}},{"name":"Linux & Open Source","angle":"Carousel on Linux & Open Source — setup steps people can copy, with the settings named.","slug":"linux-and-open-source","stats":{"any":326,"core":148,"primary":0}},{"name":"PC Hardware & Builds","angle":"Screen-record PC Hardware & Builds doing one job, your voice explaining each click.","slug":"pc-hardware-and-builds","stats":{"any":1000,"core":1000,"primary":10}},{"name":"Programming & Development","angle":"A Reel on Programming & Development: problem, tool, before and after in 30 seconds.","slug":"programming-and-development","stats":{"any":1000,"core":1000,"primary":88}},{"name":"Renewable Energy & Solar","angle":"Carousel on Renewable Energy & Solar — setup steps people can copy, with the settings named.","slug":"renewable-energy-and-solar","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Robotics & Drones","angle":"Screen-record Robotics & Drones doing one job, your voice explaining each click.","slug":"robotics-and-drones","stats":{"any":1000,"core":1000,"primary":187}},{"name":"Smartphones & Mobile Tech","angle":"A Reel on Smartphones & Mobile Tech: problem, tool, before and after in 30 seconds.","slug":"smartphones-and-mobile-tech","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Software & App Tutorials","angle":"Carousel on Software & App Tutorials — setup steps people can copy, with the settings named.","slug":"software-and-app-tutorials","stats":{"any":1000,"core":1000,"primary":351}},{"name":"Tech News & Industry","angle":"Screen-record Tech News & Industry doing one job, your voice explaining each click.","slug":"tech-news-and-industry","stats":{"any":1000,"core":1000,"primary":23}}]},{"id":"travel-places","name":"Travel & Places","kicker":"Instagram niche","blurb":"Name the place, the cost, and the hour. Specific beats wanderlust every time.","items":[{"name":"Travel","angle":"A Reel on Travel: place named, cost on screen, best hour to go.","slug":"travel","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Aviation & Flying","angle":"Carousel guide to Aviation & Flying — route, stops, budget, and the one skip.","slug":"aviation-and-flying","stats":{"any":1000,"core":1000,"primary":1000}},{"name":"Destination Guides & Tips","angle":"Film walking into Destination Guides & Tips, not just standing in it. Movement stops the scroll.","slug":"destination-guides-and-tips","stats":{"any":1000,"core":1000,"primary":533}},{"name":"Sailing & Boating","angle":"A Reel on Sailing & Boating: place named, cost on screen, best hour to go.","slug":"sailing-and-boating","stats":{"any":1000,"core":1000,"primary":202}},{"name":"Theme Parks & Attractions","angle":"Carousel guide to Theme Parks & Attractions — route, stops, budget, and the one skip.","slug":"theme-parks-and-attractions","stats":{"any":1000,"core":1000,"primary":341}},{"name":"Trains & Railways","angle":"Film walking into Trains & Railways, not just standing in it. Movement stops the scroll.","slug":"trains-and-railways","stats":{"any":1000,"core":1000,"primary":4}},{"name":"Urban Exploration & Abandoned Places","angle":"A Reel on Urban Exploration & Abandoned Places: place named, cost on screen, best hour to go.","slug":"urban-exploration-and-abandoned-places","stats":{"any":1000,"core":1000,"primary":217}},{"name":"Van Life & Nomad Living","angle":"Carousel guide to Van Life & Nomad Living — route, stops, budget, and the one skip.","slug":"van-life-and-nomad-living","stats":{"any":1000,"core":1000,"primary":40}},{"name":"Walking Tours & City Walks","angle":"Film walking into Walking Tours & City Walks, not just standing in it. Movement stops the scroll.","slug":"walking-tours-and-city-walks","stats":{"any":1000,"core":896,"primary":0}}]}];
+// All account data lives on Cloudflare R2 (bucket yikreport-social-temp,
+// public domain below) under the igspy/ prefix — the repo holds only the
+// site files. Keep this as the single place the data URL is defined.
+const DATA_BASE_URL = 'https://pub-7e0aee23f79743af9449b767d14cd26f.r2.dev/igspy/';
+const TAB_INFO = {
+  primary: {label: 'Primary', desc: 'Accounts whose #1 category is this niche. The purest list — smallest, but the closest match.'},
+  core: {label: 'Core', desc: 'Accounts with this niche in their top 3 categories. The main study list — broad and mostly on-topic.'},
+  any: {label: 'Any category', desc: 'Accounts with this niche anywhere in their 6 categories. The market map — widest, loosest match.'}
+};
+const PAGE_SIZE = 50;
+const MATCH_RANK = {primary: 0, core: 1, any: 2};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmtNum(n){ if(n==null) return '—'; if(n>=1e6) return (n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M'; if(n>=1e3) return (n/1e3).toFixed(2).replace(/\.?0+$/,'')+'K'; return String(n); }
+function fmtEng(a){ if(a.e!=null) return a.e.toFixed(2)+'%'; if(a.er) return esc(a.er)+'*'; return '—'; }
+function bandOf(f){ if(f==null) return 'na'; if(f<10000) return 'under10k'; if(f<100000) return '10-100k'; if(f<1000000) return '100k-1m'; return 'over1m'; }
+function csvCell(v){ v = v==null?'':String(v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+
+/* ---------- home: niche map (same as ig.sifuyik.com) ---------- */
+let active = 'all';
+const q = $('q'), board = $('board'), shown = $('shown'), emptyEl = $('empty');
+const allCats = [{id:'all', name:'All lanes'}].concat(NICHES.map(c => ({id:c.id, name:c.name})));
+function renderChips(){
+  $('chips').innerHTML = allCats.map(c => `<button class="chip${c.id===active?' on':''}" data-id="${c.id}">${esc(c.name)}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(btn => btn.onclick = () => { active = btn.dataset.id; renderChips(); renderMap(); });
+}
+function renderMap(){
+  const term = q.value.trim().toLowerCase();
+  let count = 0;
+  board.innerHTML = NICHES.map(cat => {
+    if (active !== 'all' && active !== cat.id) return '';
+    const items = cat.items.filter(it => {
+      if (!term) return true;
+      return (it.name + ' ' + it.angle + ' ' + cat.name).toLowerCase().includes(term);
+    });
+    if (!items.length) return '';
+    count += items.length;
+    return `<section class="section" id="${cat.id}">
+      <div class="section-head">
+        <div><div class="tag">${esc(cat.kicker)}</div><h2>${esc(cat.name)}</h2><p class="blurb">${esc(cat.blurb)}</p></div>
+        <div class="count-pill">${items.length} niche${items.length===1?'':'s'}</div>
+      </div>
+      <div class="grid">${items.map(it => `<button class="card" type="button" data-slug="${it.slug}">
+        <h3>${esc(it.name)}</h3>
+        <p>${esc(it.angle)}</p>
+        <div class="row"><span class="parent">${esc(cat.name)} · ${it.stats.any.toLocaleString()} any · ${it.stats.core.toLocaleString()} core · ${it.stats.primary.toLocaleString()} primary</span><span class="copy" data-copy="${esc(it.name)} — ${esc(it.angle)}">Copy angle</span></div>
+      </button>`).join('')}</div>
+    </section>`;
+  }).join('');
+  shown.textContent = count + ' niche' + (count===1?'':'s') + ' showing';
+  emptyEl.style.display = count ? 'none' : 'block';
+  board.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', ev => {
+      if (ev.target.closest('[data-copy]')) return;
+      openNiche(card.dataset.slug);
+    });
+  });
+  board.querySelectorAll('[data-copy]').forEach(btn => btn.onclick = async ev => {
+    ev.stopPropagation();
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; setTimeout(()=>btn.textContent='Copy angle', 1200); }
+    catch(e){ btn.textContent = 'Select to copy'; }
+  });
+}
+$('clear').onclick = () => { q.value=''; active='all'; renderChips(); renderMap(); };
+q.oninput = renderMap;
+
+/* ---------- header global handle search ---------- */
+let searchIndex = null, searchLoading = null;
+async function loadIndex(){
+  if (searchIndex) return searchIndex;
+  if (!searchLoading) searchLoading = fetch(DATA_BASE_URL + 'search-index.json').then(r => { if(!r.ok) throw new Error('index'); return r.json(); }).then(d => { searchIndex = d; return d; });
+  return searchLoading;
+}
+function bindHeaderSearch(input, drop){
+  let timer = null;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const term = input.value.trim().toLowerCase();
+    if (term.length < 2) { drop.classList.remove('open'); drop.innerHTML=''; return; }
+    drop.innerHTML = '<div class="sd-note">Loading the handle index…</div>';
+    drop.classList.add('open');
+    timer = setTimeout(async () => {
+      try {
+        const idx = await loadIndex();
+        const hits = [];
+        for (const e of idx) {
+          const u = e[0].toLowerCase();
+          const d = (e[1] || '').toLowerCase();
+          let rank = -1;
+          if (u === term) rank = 0;
+          else if (u.startsWith(term)) rank = 1;
+          else if (u.includes(term)) rank = 2;
+          else if (d.includes(term)) rank = 3;
+          if (rank >= 0) { hits.push([rank, e]); if (hits.length >= 500) break; }
+        }
+        hits.sort((a, b) => a[0] - b[0] || b[1][2] - a[1][2]);
+        const top = hits.slice(0, 8).map(h => h[1]);
+        if (!top.length) { drop.innerHTML = '<div class="sd-note">No handle matches. Try the full username.</div>'; return; }
+        drop.innerHTML = top.map(e => {
+          const niches = e[3].split(',').map(s => { const [slug, m] = s.split(':'); return {slug, m}; })
+            .sort((a,b) => MATCH_RANK[a.m]-MATCH_RANK[b.m]);
+          const label = niches.slice(0,3).map(n => nicheName(n.slug)+' ('+n.m+')').join(', ');
+          return `<button class="sd-row" type="button" data-slug="${niches[0].slug}"><b>@${esc(e[0])}</b> — ${esc(e[1]||'')}<small>${fmtNum(e[2])} followers · in ${esc(label)}</small></button>`;
+        }).join('');
+        drop.querySelectorAll('.sd-row').forEach(btn => btn.onclick = () => {
+          drop.classList.remove('open'); input.value=''; input.blur();
+          openNiche(btn.dataset.slug);
+        });
+      } catch(err) {
+        drop.innerHTML = '<div class="sd-note">Could not load the handle index. Try again.</div>';
+      }
+    }, 250);
+  });
+  input.addEventListener('blur', () => setTimeout(()=>drop.classList.remove('open'), 200));
+  input.addEventListener('focus', () => { if (input.value.trim().length >= 2) drop.classList.add('open'); });
+}
+function nicheName(slug){
+  for (const c of NICHES) for (const it of c.items) if (it.slug === slug) return it.name;
+  return slug;
+}
+bindHeaderSearch($('hq'), $('hqDrop'));
+bindHeaderSearch($('hqM'), $('hqDropM'));
+
+/* ---------- niche detail view ---------- */
+let D = null; // {slug, name, section, angle, data, tab, sort, band, conf, term, page}
+function openNiche(slug){
+  location.hash = '#/niche/' + slug;
+  showDetail(slug);
+}
+async function showDetail(slug){
+  $('homeView').style.display = 'none';
+  $('detailView').classList.add('open');
+  $('live').style.display = 'none';
+  document.querySelector('.cta').style.display = 'none';
+  window.scrollTo(0, 0);
+  const body = $('detailBody');
+  body.innerHTML = '<p class="loading">Loading accounts…</p>';
+  let meta = null;
+  for (const c of NICHES) for (const it of c.items) if (it.slug === slug) meta = {name: it.name, section: c.name, angle: it.angle};
+  if (!meta) { body.innerHTML = '<p class="loading">Niche not found. <a href="#top">Back to all niches</a>.</p>'; return; }
+  let data;
+  try {
+    const r = await fetch(DATA_BASE_URL + 'data/' + slug + '.json');
+    if (!r.ok) throw new Error('fetch');
+    data = await r.json();
+  } catch(e) {
+    body.innerHTML = '<p class="loading">Could not load this niche&rsquo;s accounts. Check your connection and try again.</p>';
+    return;
+  }
+  D = {slug, name: meta.name, section: meta.section, angle: meta.angle, data,
+       tab: 'core', sort: 'followers', band: 'all', conf: 'all', term: '', page: 1};
+  renderDetail();
+}
+function currentRows(){
+  const pass = D.data.passes[D.tab];
+  let rows = pass.accounts.slice();
+  if (D.band !== 'all') rows = rows.filter(a => bandOf(a.f) === D.band);
+  if (D.conf !== 'all') rows = rows.filter(a => a.c === D.conf);
+  if (D.term) {
+    const t = D.term.toLowerCase();
+    rows = rows.filter(a => a.u.toLowerCase().includes(t) || (a.d && a.d.toLowerCase().includes(t)));
+  }
+  if (D.sort === 'engagement') rows.sort((a,b) => (b.e==null? -1 : b.e) - (a.e==null? -1 : a.e));
+  return rows;
+}
+function renderDetail(){
+  const p = D.data.passes;
+  const totalPages = () => Math.max(1, Math.ceil(currentRows().length / PAGE_SIZE));
+  if (D.page > totalPages()) D.page = totalPages();
+  const rows = currentRows();
+  const start = (D.page - 1) * PAGE_SIZE;
+  const pageRows = rows.slice(start, start + PAGE_SIZE);
+  const pass = p[D.tab];
+  const tabBtn = (key) => `<button class="tab${D.tab===key?' on':''}" type="button" data-tab="${key}">${TAB_INFO[key].label} <small>${p[key].rows.toLocaleString()}</small></button>`;
+  $('detailBody').innerHTML = `
+    <div class="kicker"><i></i> ${esc(D.section)}</div>
+    <h1>${esc(D.name)}</h1>
+    <p class="angle">${esc(D.angle)}</p>
+    <div class="stats">
+      <div class="stat"><b>${p.primary.rows.toLocaleString()}</b><span>primary accounts</span></div>
+      <div class="stat"><b>${p.core.rows.toLocaleString()}</b><span>core accounts</span></div>
+      <div class="stat"><b>${p.any.rows.toLocaleString()}</b><span>any-category accounts</span></div>
+      <div class="stat"><b>${pass.median_engagement!=null ? pass.median_engagement.toFixed(2)+'%' : '—'}</b><span>median engagement (${TAB_INFO[D.tab].label.toLowerCase()})</span></div>
+    </div>
+    <p class="note">Check the account on Instagram before you model it — classifications can be loose at Core / Any. Small accounts often engage far more than million-follower pages: in this dataset, accounts under 10K followers engage at a 2.15% median, vs 0.42% over 1M.</p>
+    <div class="tabs">${tabBtn('primary')}${tabBtn('core')}${tabBtn('any')}</div>
+    <p class="tabdesc">${TAB_INFO[D.tab].desc} Floor at rank ${pass.rows.toLocaleString()}: ${fmtNum(pass.floor_followers)} followers.</p>
+    <div class="filters">
+      <select id="fSort" aria-label="Sort by">
+        <option value="followers"${D.sort==='followers'?' selected':''}>Sort: Followers</option>
+        <option value="engagement"${D.sort==='engagement'?' selected':''}>Sort: Engagement</option>
+      </select>
+      <select id="fBand" aria-label="Follower band">
+        <option value="all"${D.band==='all'?' selected':''}>All sizes</option>
+        <option value="under10k"${D.band==='under10k'?' selected':''}>Under 10K</option>
+        <option value="10-100k"${D.band==='10-100k'?' selected':''}>10K – 100K</option>
+        <option value="100k-1m"${D.band==='100k-1m'?' selected':''}>100K – 1M</option>
+        <option value="over1m"${D.band==='over1m'?' selected':''}>Over 1M</option>
+      </select>
+      <select id="fConf" aria-label="Confidence">
+        <option value="all"${D.conf==='all'?' selected':''}>Any confidence</option>
+        <option value="High"${D.conf==='High'?' selected':''}>High confidence</option>
+        <option value="Medium"${D.conf==='Medium'?' selected':''}>Medium confidence</option>
+        <option value="Low"${D.conf==='Low'?' selected':''}>Low confidence</option>
+      </select>
+      <input id="fTerm" type="search" placeholder="Search handle or name in this niche…" value="${esc(D.term)}" autocomplete="off" />
+      <span class="spacer"></span>
+      <button class="btn-dl" id="dlBtn" type="button">Download ${TAB_INFO[D.tab].label} CSV (${pass.rows.toLocaleString()} rows)</button>
+    </div>
+    <div class="meta-row"><span>${rows.length.toLocaleString()} accounts showing · page ${D.page} of ${totalPages()}</span></div>
+    <div class="table-wrap"><table class="accts">
+      <thead><tr><th>#</th><th>Handle</th><th>Name</th><th class="num">Followers</th><th class="num">Following</th><th class="num">Posts</th><th class="num">Eng.</th><th>Confidence</th><th class="col-cat">Categories</th><th></th></tr></thead>
+      <tbody>${pageRows.map(a => `<tr>
+        <td class="dim">${a.r ?? ''}</td>
+        <td><a class="handle" href="${esc(a.url)}" target="_blank" rel="noopener">@${esc(a.u)}</a></td>
+        <td>${esc(a.d)}</td>
+        <td class="num">${fmtNum(a.f)}</td>
+        <td class="num">${a.fo!=null ? a.fo.toLocaleString() : '—'}</td>
+        <td class="num">${a.m!=null ? a.m.toLocaleString() : '—'}</td>
+        <td class="num">${fmtEng(a)}</td>
+        <td><span class="pill-conf ${a.c==='High'?'high':a.c==='Low'?'low':''}">${esc(a.c||'—')}</span></td>
+        <td class="dim col-cat">${esc(a.cat)}</td>
+        <td><button class="mini-copy" type="button" data-copy="@${esc(a.u)}">Copy</button></td>
+      </tr>`).join('') || '<tr><td colspan="10" class="dim" style="text-align:center;padding:28px">No accounts match these filters.</td></tr>'}</tbody>
+    </table></div>
+    <div class="pager">
+      <button id="pgPrev" type="button" ${D.page<=1?'disabled':''}>&larr; Prev</button>
+      <span>Page ${D.page} of ${totalPages()} · ${rows.length.toLocaleString()} accounts</span>
+      <button id="pgNext" type="button" ${D.page>=totalPages()?'disabled':''}>Next &rarr;</button>
+    </div>`;
+  $('detailBody').querySelectorAll('.tab').forEach(b => b.onclick = () => { D.tab = b.dataset.tab; D.page = 1; renderDetail(); });
+  $('fSort').onchange = e => { D.sort = e.target.value; D.page = 1; renderDetail(); };
+  $('fBand').onchange = e => { D.band = e.target.value; D.page = 1; renderDetail(); };
+  $('fConf').onchange = e => { D.conf = e.target.value; D.page = 1; renderDetail(); };
+  $('fTerm').oninput = e => { D.term = e.target.value; D.page = 1; renderDetail(); const t = $('fTerm'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
+  $('pgPrev').onclick = () => { if (D.page > 1) { D.page--; renderDetail(); } };
+  $('pgNext').onclick = () => { if (D.page < totalPages()) { D.page++; renderDetail(); } };
+  $('dlBtn').onclick = () => downloadCSV();
+  $('detailBody').querySelectorAll('.mini-copy').forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(()=>b.textContent='Copy', 1200); }
+    catch(e){ b.textContent = 'Select'; }
+  });
+}
+function downloadCSV(){
+  const pass = D.data.passes[D.tab];
+  const head = 'rank,username,display_name,followers,following,media_count,engagement_rate,engagement_raw,confidence,categories,instagram_url';
+  const lines = pass.accounts.map(a => [a.r, a.u, a.d, a.f, a.fo, a.m, a.e, a.er, a.c, a.cat, a.url].map(csvCell).join(','));
+  const blob = new Blob([head + '\n' + lines.join('\n')], {type: 'text/csv'});
+  const aEl = document.createElement('a');
+  aEl.href = URL.createObjectURL(blob);
+  aEl.download = D.slug + '__' + D.tab + '.csv';
+  aEl.click();
+  setTimeout(() => URL.revokeObjectURL(aEl.href), 5000);
+}
+function showHome(){
+  location.hash = '#top';
+  $('homeView').style.display = '';
+  $('detailView').classList.remove('open');
+  $('live').style.display = '';
+  document.querySelector('.cta').style.display = '';
+  D = null;
+  window.scrollTo(0, 0);
+}
+$('backBtn').onclick = showHome;
+$('brandHome').onclick = e => { e.preventDefault(); showHome(); };
+window.addEventListener('hashchange', () => {
+  const m = location.hash.match(/^#\/niche\/([a-z0-9-]+)$/);
+  if (m) showDetail(m[1]);
+  else if (location.hash === '#top' || location.hash === '') showHome();
+});
+
+/* ---------- boot ---------- */
+renderChips();
+renderMap();
+const boot = location.hash.match(/^#\/niche\/([a-z0-9-]+)$/);
+if (boot) showDetail(boot[1]);
+</script>
+</body>
+</html>
