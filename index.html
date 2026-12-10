@@ -375,7 +375,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 function fmtNum(n){ if(n==null) return '—'; if(n>=1e6) return (n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M'; if(n>=1e3) return (n/1e3).toFixed(2).replace(/\.?0+$/,'')+'K'; return String(n); }
 function fmtEng(a){ if(a.e!=null) return a.e.toFixed(2)+'%'; if(a.er) return esc(a.er)+'*'; return '—'; }
 function bandOf(f){ if(f==null) return 'na'; if(f<10000) return 'under10k'; if(f<100000) return '10-100k'; if(f<1000000) return '100k-1m'; return 'over1m'; }
-function csvCell(v){ v = v==null?'':String(v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
 
 /* ---------- home: niche map (same as ig.sifuyik.com) ---------- */
 let active = 'all';
@@ -566,7 +565,7 @@ function renderDetail(){
       </select>
       <input id="fTerm" type="search" placeholder="Search handle or name in this niche…" value="${esc(D.term)}" autocomplete="off" />
       <span class="spacer"></span>
-      <button class="btn-dl" id="dlBtn" type="button">Download ${TAB_INFO[D.tab].label} CSV (${pass.rows.toLocaleString()} rows)</button>
+      <a class="btn-dl" id="dlBtn" href="https://sifuyik.substack.com/perks/61399cbe-3af9-46b6-929b-dbeaea6d691f" target="_blank" rel="noopener">Upgrade to Seeker to download ${TAB_INFO[D.tab].label} CSV (${pass.rows.toLocaleString()} rows)</a>
     </div>
     <div class="meta-row"><span>${rows.length.toLocaleString()} accounts showing · page ${D.page} of ${totalPages()}</span></div>
     <div class="table-wrap"><table class="accts">
@@ -596,22 +595,10 @@ function renderDetail(){
   $('fTerm').oninput = e => { D.term = e.target.value; D.page = 1; renderDetail(); const t = $('fTerm'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
   $('pgPrev').onclick = () => { if (D.page > 1) { D.page--; renderDetail(); } };
   $('pgNext').onclick = () => { if (D.page < totalPages()) { D.page++; renderDetail(); } };
-  $('dlBtn').onclick = () => downloadCSV();
   $('detailBody').querySelectorAll('.mini-copy').forEach(b => b.onclick = async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(()=>b.textContent='Copy', 1200); }
     catch(e){ b.textContent = 'Select'; }
   });
-}
-function downloadCSV(){
-  const pass = D.data.passes[D.tab];
-  const head = 'rank,username,display_name,followers,following,media_count,engagement_rate,engagement_raw,confidence,categories,instagram_url';
-  const lines = pass.accounts.map(a => [a.r, a.u, a.d, a.f, a.fo, a.m, a.e, a.er, a.c, a.cat, a.url].map(csvCell).join(','));
-  const blob = new Blob([head + '\n' + lines.join('\n')], {type: 'text/csv'});
-  const aEl = document.createElement('a');
-  aEl.href = URL.createObjectURL(blob);
-  aEl.download = D.slug + '__' + D.tab + '.csv';
-  aEl.click();
-  setTimeout(() => URL.revokeObjectURL(aEl.href), 5000);
 }
 function showHome(){
   location.hash = '#top';
