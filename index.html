@@ -228,54 +228,40 @@
   .pager button:disabled { opacity: 0.45; cursor: default; }
   .pager span { color: var(--muted); font-size: 13px; }
   .loading { text-align: center; padding: 40px 10px; color: var(--muted); }
-  .live {
-    margin: 28px auto 18px; border-radius: 28px; overflow: hidden;
+  /* One Seeker CTA card (replaces the old training + system cards, Dec 2026).
+     Centred like the rest of the page (auto side margins) and shown at the
+     bottom of EVERY view — home and niche detail — so it is never hidden. */
+  .seeker {
+    margin: 28px auto 54px; border-radius: 28px; overflow: hidden;
     background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 100%);
     color: #fff; padding: 28px 28px 26px;
     display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 18px; align-items: center;
     box-shadow: 0 22px 40px rgba(214, 41, 118, 0.24);
   }
-  .live .pill {
+  .seeker .pill {
     display: inline-block; background: #261423; color: #ffe9f3;
     font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 580;
     padding: 6px 10px; border-radius: 999px; margin-bottom: 12px;
   }
-  .live h2 {
+  .seeker h2 {
     font-family: Fraunces, serif; font-size: clamp(30px, 4vw, 46px);
     line-height: 0.98; letter-spacing: -0.03em; margin: 0 0 10px;
   }
-  .live p { margin: 0 0 16px; font-size: 16px; }
-  .live a.btn {
+  .seeker p { margin: 0 0 16px; font-size: 16px; }
+  .seeker a.btn {
     display: inline-block; text-decoration: none; background: #fff; color: #d62976;
     padding: 12px 16px; border-radius: 999px; font-weight: 580;
   }
-  .live a.btn:hover { background: #fff0f6; }
-  .live aside {
+  .seeker a.btn:hover { background: #fff0f6; }
+  .seeker aside {
     background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 18px; padding: 16px;
   }
-  .live aside b { font-family: Fraunces, serif; display: block; font-size: 22px; margin-bottom: 4px; }
-  .live aside span { display: block; font-size: 14px; }
-  .cta {
-    margin: 10px auto 54px; border-radius: 28px; overflow: hidden;
-    background: linear-gradient(145deg, #4f5bd5, #962fbf 42%, #d62976 72%, #fa7e1e);
-    color: #f7f3ea; padding: 36px 32px; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 18px;
-  }
-  .cta h2 { font-family: Fraunces, serif; font-size: clamp(32px, 4vw, 48px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 10px; }
-  .cta p { margin: 0 0 16px; color: rgba(247, 243, 234, 0.86); }
-  .cta a.btn {
-    display: inline-block; text-decoration: none; background: #fff; color: #962fbf;
-    padding: 12px 16px; border-radius: 999px; font-weight: 580; margin-right: 8px;
-  }
-  .cta a.ghost { color: #f7f3ea; text-decoration: underline; text-underline-offset: 3px; }
-  .cta aside {
-    background: rgba(255,250,243,0.08); border: 1px solid rgba(255,250,243,0.16);
-    border-radius: 18px; padding: 16px;
-  }
-  .cta aside b { font-family: Fraunces, serif; display: block; margin-bottom: 6px; }
+  .seeker aside b { font-family: Fraunces, serif; display: block; font-size: 22px; margin-bottom: 4px; }
+  .seeker aside span { display: block; font-size: 14px; }
   footer { padding: 8px 0 36px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 800px) {
-    .how, .grid, .cta, .live { grid-template-columns: 1fr; }
+    .how, .grid, .seeker { grid-template-columns: 1fr; }
     .controls { top: 60px; }
     h1 { font-size: 42px; }
     .hsearch { display: none; }
@@ -335,29 +321,16 @@
     <div id="detailBody"><p class="loading">Loading accounts…</p></div>
   </div>
 
-  <section class="wrap live" id="live">
+  <section class="wrap seeker" id="seeker">
     <div>
-      <div class="pill">This Saturday · 3PM SGT</div>
-      <h2>Join Instagram Training.</h2>
-      <p>Welcome home, fam. Saturday, 12 December, 3PM Singapore time. We go live on how to turn an Instagram niche into growth and monetisation. The live training link will be on Sifu Yik&rsquo;s Substack — join there so you do not miss the room.</p>
-      <a class="btn" href="https://sifuyik.substack.com" target="_blank" rel="noopener">Join Substack for the live link</a>
+      <div class="pill">YNC Seekers · $997/year</div>
+      <h2>Get the full CSV — and a 1-on-1 call with me.</h2>
+      <p>This site shows you the accounts. Seeker gives you the whole file: all 377 niches and 919,921 accounts as a CSV, so you can feed it to AI and work it your own way. You also get a 1-on-1 coaching call with me, the private Seeker community, and all my courses and advanced trainings.</p>
+      <a class="btn" href="https://sifuyik.substack.com/perks/61399cbe-3af9-46b6-929b-dbeaea6d691f" target="_blank" rel="noopener">Upgrade to Seeker</a>
     </div>
     <aside>
-      <b>Sat · 3PM SGT</b>
-      <span>Instagram Training<br>Link drops on the Substack.<br>By Sifu Yik.</span>
-    </aside>
-  </section>
-  <section class="wrap cta">
-    <div>
-      <div class="kicker" style="color:#ffd9e8"><i style="background:#ffd9e8"></i> Next step</div>
-      <h2>A niche is not a business. A system is.</h2>
-      <p>Pick the lane here. Then come get the prompts, the Instagram system, and the AI training on Substack. I built this list so you stop guessing who to learn from.</p>
-      <a class="btn" href="https://sifuyik.substack.com" target="_blank" rel="noopener">Join Sifu Yik on Substack</a>
-      <a class="ghost" href="https://sifuyik.substack.com" target="_blank" rel="noopener">5-Day AI Training + AI Money Farm</a>
-    </div>
-    <aside>
-      <b>How I would use this tonight</b>
-      <p style="margin:0;color:rgba(247,243,234,.86)">Choose one niche. Open its list. Find three accounts in your size band and study the hook they repeat. Then post your angle.</p>
+      <b>What Seekers get</b>
+      <span>1-on-1 coaching call with Sifu Yik<br>Full CSV file — 377 niches, 919,921 accounts<br>Private community + all courses &amp; advanced trainings</span>
     </aside>
   </section>
   <footer class="wrap">
@@ -498,8 +471,7 @@ function openNiche(slug){
 async function showDetail(slug){
   $('homeView').style.display = 'none';
   $('detailView').classList.add('open');
-  $('live').style.display = 'none';
-  document.querySelector('.cta').style.display = 'none';
+  /* The Seeker card stays visible on detail pages too — it is not hidden. */
   window.scrollTo(0, 0);
   const body = $('detailBody');
   body.innerHTML = '<p class="loading">Loading accounts…</p>';
@@ -612,8 +584,6 @@ function showHome(){
   location.hash = '#top';
   $('homeView').style.display = '';
   $('detailView').classList.remove('open');
-  $('live').style.display = '';
-  document.querySelector('.cta').style.display = '';
   D = null;
   window.scrollTo(0, 0);
 }
