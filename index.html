@@ -116,7 +116,15 @@
   }
   .how strong { font-family: Fraunces, serif; display: block; margin-bottom: 4px; }
   .how p { margin: 0; color: var(--muted); font-size: 14px; }
-  .controls { position: sticky; top: 64px; z-index: 15; padding: 8px 0 12px; }
+  .controls {
+    position: sticky; top: 64px; z-index: 15; padding: 8px 0 12px;
+    /* Opaque bar: without a background the niche cards scroll visibly
+       underneath this sticky bar and their text collides with the chips
+       (same bug as ig.sifuyik.com, 2026-12-10). Same treatment as header.top. */
+    background: rgba(255, 247, 248, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
   .search {
     width: 100%; border: 1px solid var(--line); background: var(--card);
     border-radius: 16px; padding: 14px 16px; font: inherit; font-size: 16px; color: var(--ink);
@@ -221,7 +229,7 @@
   .pager span { color: var(--muted); font-size: 13px; }
   .loading { text-align: center; padding: 40px 10px; color: var(--muted); }
   .live {
-    margin: 28px 0 18px; border-radius: 28px; overflow: hidden;
+    margin: 28px auto 18px; border-radius: 28px; overflow: hidden;
     background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 100%);
     color: #fff; padding: 28px 28px 26px;
     display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 18px; align-items: center;
@@ -249,7 +257,7 @@
   .live aside b { font-family: Fraunces, serif; display: block; font-size: 22px; margin-bottom: 4px; }
   .live aside span { display: block; font-size: 14px; }
   .cta {
-    margin: 10px 0 54px; border-radius: 28px; overflow: hidden;
+    margin: 10px auto 54px; border-radius: 28px; overflow: hidden;
     background: linear-gradient(145deg, #4f5bd5, #962fbf 42%, #d62976 72%, #fa7e1e);
     color: #f7f3ea; padding: 36px 32px; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 18px;
   }
