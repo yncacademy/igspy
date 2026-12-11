@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620;9..144,700&family=Outfit:wght@370;480;580&display=swap" rel="stylesheet" />
+<script>(function(){try{var t=localStorage.getItem("igspy-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <style>
   :root {
     --paper: #fff7f8;
@@ -269,6 +270,56 @@
     .col-cat { display: none; }
   }
   .hsearch-mobile { display: none; margin-top: 10px; }
+  /* ---- dark mode (premium look; toggle in the header) ---- */
+  .themebtn {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 10px 14px; font: inherit; font-size: 14px; font-weight: 580;
+    cursor: pointer; white-space: nowrap;
+  }
+  html[data-theme="dark"] {
+    --paper: #131014; --paper-2: #1c1520; --card: #201923; --ink: #f3eaf2;
+    --muted: #b6a4b8; --line: rgba(243, 234, 242, 0.14);
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  }
+  html[data-theme="dark"] header.top { background: rgba(19, 16, 20, 0.92); }
+  html[data-theme="dark"] .controls { background: rgba(19, 16, 20, 0.95); }
+  html[data-theme="dark"] .lede, html[data-theme="dark"] .detail .angle { color: var(--ink); }
+  html[data-theme="dark"] .card p { color: #d3c0d4; }
+  html[data-theme="dark"] .how article, html[data-theme="dark"] .detail .note { background: rgba(255, 255, 255, 0.05); }
+  html[data-theme="dark"] .copy, html[data-theme="dark"] .mini-copy { background: rgba(214, 41, 118, 0.16); color: #f49ac1; }
+  html[data-theme="dark"] .search-drop .sd-row:hover { background: rgba(214, 41, 118, 0.12); }
+  /* ---- account card (row click) ---- */
+  table.accts tbody tr { cursor: pointer; }
+  table.accts tbody tr:hover { background: #fdf0f6; }
+  html[data-theme="dark"] table.accts tbody tr:hover { background: rgba(214, 41, 118, 0.08); }
+  dialog#acctDlg {
+    position: fixed; inset: 0; margin: auto; border: none; border-radius: 20px; padding: 0;
+    max-width: 560px; width: calc(100% - 28px); max-height: 92vh; overflow: auto;
+    background: var(--card); color: var(--ink); box-shadow: var(--shadow);
+  }
+  dialog#acctDlg::backdrop { background: rgba(10, 5, 10, 0.55); }
+  .acct-modal { padding: 20px; }
+  .acct-x {
+    float: right; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    width: 34px; height: 34px; border-radius: 50%; font-size: 15px; cursor: pointer;
+  }
+  .acct-h { font-family: Fraunces, serif; font-size: 30px; letter-spacing: -0.02em; margin: 8px 0 2px; }
+  .acct-name { color: var(--muted); margin: 0 0 6px; font-size: 15px; }
+  .acct-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  .acct-stats .st { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .acct-stats .st b { display: block; font-family: Fraunces, serif; font-size: 19px; }
+  .acct-stats .st span { color: var(--muted); font-size: 12px; }
+  .acct-cat { font-size: 14px; color: var(--muted); margin: 0; }
+  .acct-cat b { color: var(--ink); }
+  .acct-frame { margin-top: 14px; }
+  .acct-frame iframe { width: 100%; height: 440px; border: 1px solid var(--line); border-radius: 14px; background: #fff; display: block; }
+  .acct-note { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+  .acct-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .acct-links a, .acct-links button {
+    padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); font: inherit;
+    font-size: 14px; font-weight: 580; text-decoration: none; background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  .acct-links .primary { background: linear-gradient(45deg, #833ab4, #d62976, #f77737); color: #fff; border-color: transparent; }
 </style>
 </head>
 <body>
@@ -282,6 +333,7 @@
       <input id="hq" type="search" placeholder="Search any handle…" autocomplete="off" />
       <div class="search-drop" id="hqDrop"></div>
     </div>
+    <button class="themebtn" id="themeBtn" type="button">☾ Dark</button>
     <a class="top-cta" href="https://sifuyik.substack.com/perks/61399cbe-3af9-46b6-929b-dbeaea6d691f" target="_blank" rel="noopener">Upgrade to Seeker</a>
   </div>
 </header>
@@ -333,6 +385,7 @@
       <span>1-on-1 coaching call with Sifu Yik<br>Full CSV file — 377 niches, 919,921 accounts<br>Private community + all courses &amp; advanced trainings</span>
     </aside>
   </section>
+  <dialog id="acctDlg"><div class="acct-modal" id="acctBody"></div></dialog>
   <footer class="wrap">
     <div>igspy · Instagram accounts by niche · by Sifu Yik</div>
     <div>Data: Social Blade Top 1,000 lists, English, extracted 9–10 Dec 2026. Snapshot frozen for the Instagram Training. Engagement with * is an absolute figure from Social Blade, not a rate.</div>
@@ -510,6 +563,7 @@ function renderDetail(){
   const rows = currentRows();
   const start = (D.page - 1) * PAGE_SIZE;
   const pageRows = rows.slice(start, start + PAGE_SIZE);
+  D.pageRows = pageRows;
   const pass = p[D.tab];
   const tabBtn = (key) => `<button class="tab${D.tab===key?' on':''}" type="button" data-tab="${key}">${TAB_INFO[key].label} <small>${p[key].rows.toLocaleString()}</small></button>`;
   $('detailBody').innerHTML = `
@@ -550,7 +604,7 @@ function renderDetail(){
     <div class="meta-row"><span>${rows.length.toLocaleString()} accounts showing · page ${D.page} of ${totalPages()}</span></div>
     <div class="table-wrap"><table class="accts">
       <thead><tr><th>#</th><th>Handle</th><th>Name</th><th class="num">Followers</th><th class="num">Following</th><th class="num">Posts</th><th class="num">Eng.</th><th>Confidence</th><th class="col-cat">Categories</th><th></th></tr></thead>
-      <tbody>${pageRows.map(a => `<tr>
+      <tbody>${pageRows.map((a, i) => `<tr data-i="${i}">
         <td class="dim">${a.r ?? ''}</td>
         <td><a class="handle" href="${esc(a.url)}" target="_blank" rel="noopener">@${esc(a.u)}</a></td>
         <td>${esc(a.d)}</td>
@@ -579,7 +633,57 @@ function renderDetail(){
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(()=>b.textContent='Copy', 1200); }
     catch(e){ b.textContent = 'Select'; }
   });
+  $('detailBody').querySelectorAll('table.accts tbody tr[data-i]').forEach(tr => tr.onclick = ev => {
+    if (ev.target.closest('a,button')) return;
+    openAcct(D.pageRows[+tr.dataset.i]);
+  });
 }
+
+/* ---------- account card ---------- */
+const acctDlg = $('acctDlg');
+function openAcct(a){
+  if (!a) return;
+  const url = a.url || ('https://www.instagram.com/' + a.u + '/');
+  $('acctBody').innerHTML = `
+    <button class="acct-x" type="button" id="acctX">✕</button>
+    <div class="kicker"><i></i> ${esc(D.name)} · ${TAB_INFO[D.tab].label} match</div>
+    <h2 class="acct-h">@${esc(a.u)}</h2>
+    <p class="acct-name">${esc(a.d || '')}</p>
+    <div class="acct-stats">
+      <div class="st"><b>${fmtNum(a.f)}</b><span>Followers</span></div>
+      <div class="st"><b>${a.fo!=null ? a.fo.toLocaleString() : '—'}</b><span>Following</span></div>
+      <div class="st"><b>${a.m!=null ? a.m.toLocaleString() : '—'}</b><span>Posts</span></div>
+      <div class="st"><b>${fmtEng(a)}</b><span>Engagement</span></div>
+      <div class="st"><b>${esc(a.c || '—')}</b><span>Confidence</span></div>
+      <div class="st"><b>${a.r != null ? '#' + a.r : '—'}</b><span>Rank in this list</span></div>
+    </div>
+    <p class="acct-cat"><b>Categories:</b> ${esc(a.cat || '—')}</p>
+    <div class="acct-frame"><iframe src="https://www.instagram.com/${esc(a.u)}/embed" loading="lazy" frameborder="0" scrolling="no" title="Instagram profile preview"></iframe></div>
+    <p class="acct-note">Live preview from Instagram. If it stays blank, Instagram is blocking the preview for this account — open the profile instead.</p>
+    <div class="acct-links">
+      <button type="button" data-copy="${esc(url)}">Copy profile link</button>
+      <a class="primary" href="${esc(url)}" target="_blank" rel="noopener">Open Instagram profile</a>
+    </div>`;
+  $('acctX').onclick = () => acctDlg.close();
+  acctDlg.showModal();
+}
+acctDlg.addEventListener('click', e => { if (e.target === acctDlg) acctDlg.close(); });
+$('acctBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); const old = b.textContent; b.textContent = 'Copied ✓'; setTimeout(()=>{ b.textContent = old; }, 1600); }
+  catch(err){ b.textContent = 'Select to copy'; }
+});
+
+/* ---------- dark mode ---------- */
+const themeBtn = $('themeBtn');
+function syncTheme(){ themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; }
+themeBtn.onclick = () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('igspy-theme', t); } catch(e){}
+  syncTheme();
+};
+syncTheme();
 function showHome(){
   location.hash = '#top';
   $('homeView').style.display = '';
